@@ -514,16 +514,30 @@
               </div>
               <h3 class="mission-name">${escapeHtml(ev.name)}</h3>
               <p class="mission-task">${escapeHtml(ev.task)}</p>
-              <button
-                type="button"
-                class="btn btn-primary"
-                data-open-event-video="${escapeHtml(ev.id)}"
-              >
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                  <polygon points="8 5 19 12 8 19 8 5"></polygon>
-                </svg>
-                <span>Tonton Hasil</span>
-              </button>
+              ${
+                ev.externalUrl
+                  ? `<a
+                      href="${escapeHtml(ev.externalUrl)}"
+                      target="_blank"
+                      rel="noopener"
+                      class="btn btn-primary"
+                    >
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <polygon points="8 5 19 12 8 19 8 5"></polygon>
+                      </svg>
+                      <span>Tonton Hasil</span>
+                    </a>`
+                  : `<button
+                      type="button"
+                      class="btn btn-primary"
+                      data-open-event-video="${escapeHtml(ev.id)}"
+                    >
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <polygon points="8 5 19 12 8 19 8 5"></polygon>
+                      </svg>
+                      <span>Tonton Hasil</span>
+                    </button>`
+              }
             </div>
           </div>
         </article>

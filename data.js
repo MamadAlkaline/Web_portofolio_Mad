@@ -805,14 +805,12 @@ window.SITE_DATA = {
       role: "Volunteer — Videografer Utama & Video Editor After Movie",
       year: "2026",
       task: "Berperan sebagai relawan sekaligus satu-satunya videografer yang meliput jalannya acara Tago Festival dari awal hingga akhir, lalu menyunting video after movie resminya.",
-      thumbnail: "assets/event-2.webp",
-      width: 640,
-      height: 360,
-      alt: "Dokumentasi Tago Festival 2026",
+      thumbnail: "assets/event-tago.jpg",
+      width: 750,
+      height: 750,
+      alt: "Poster Tago Festival 2026",
       planetColor: "#a855f7",
-      videoType: "gdrive",
-      // [UBAH] Upload file video Tago Festival ke folder VIDEO di Google Drive lalu isi link-nya di sini
-      videoSrc: ""
+      externalUrl: "https://www.instagram.com/reel/DgbxqamxgvP/"
     },
     {
       id: "event-3",
