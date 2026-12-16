@@ -848,11 +848,10 @@ window.SITE_DATA = {
 
     address: "Jl. Bojonegoro, Talang, Kec. Rejoso, Kabupaten Nganjuk, Jawa Timur 64453",
 
-    // [UBAH] Ganti openLabel & openHour sesuai jam buka asli toko (misal "08.00" dan 8)
     hours: {
-      openLabel: "[ISI]",
+      openLabel: "06.30",
       closeLabel: "22.00",
-      openHour: 8,
+      openHour: 6.5,
       closeHour: 22
     },
 
@@ -947,6 +946,11 @@ window.SITE_DATA = {
       title: "PT. Kong Akademi",
       role: "Content Creator",
       year: "Sep 2025 – Jul 2026"
+    },
+    {
+      title: "Shopee Indonesia",
+      role: "Customer Service Inbound Call (3 Bulan)",
+      year: "Jul – Sep 2025"
     },
     {
       title: "PT. Dipdop Universe",

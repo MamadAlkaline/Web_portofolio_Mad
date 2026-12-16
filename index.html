@@ -37,7 +37,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261216v3" />
 </head>
 <body>
   <!-- Tautan aksesibilitas keyboard -->
@@ -226,7 +226,7 @@
               <span id="typingText" class="typing-text">Video Editor</span>
               <span class="typing-cursor" aria-hidden="true">|</span>
             </p>
-            <p class="hero-tagline" id="heroTagline">[ISI: kalimat tentang gaya editing saya]</p>
+            <p class="hero-tagline" id="heroTagline">Mengubah ide dan rekaman mentah menjadi konten visual yang rapi, dinamis, dan siap tayang untuk brand, media sosial, maupun event.</p>
 
             <div class="hero-cta">
               <a href="#karya" class="btn btn-primary magnetic-btn" id="btnLihatKarya">
@@ -555,16 +555,15 @@
          ====================================================================== -->
     <section id="toko" class="section shop-section">
       <div class="container">
-        <!-- Logo resmi MAD STUDIO PRINT -->
+        <!-- Logo resmi MAD STUDIO PRINT (tengah, huruf putih solid & kuning) -->
         <div class="shop-hero reveal-up">
           <span class="shop-badge">Bisnis Studio Foto &amp; Percetakan</span>
-          <h2 class="mad-logo-heading">
-            <span class="sr-only">MAD STUDIO PRINT</span>
+          <h2 class="mad-logo-heading" aria-label="MAD STUDIO PRINT">
             <img
-              src="assets/logo-mad-studio-print.png"
+              src="assets/logo-mad-studio-print.png?v=20261216v3"
               alt="Logo MAD STUDIO PRINT"
-              width="640"
-              height="499"
+              width="680"
+              height="530"
               loading="lazy"
               class="mad-logo-img"
             />
@@ -607,7 +606,7 @@
 
             <div class="shop-status-row">
               <span class="status-pill" id="shopOpenStatus">Memeriksa jam buka...</span>
-              <span class="shop-hours-text" id="shopHoursText">Jam buka: [ISI] – 22.00 WIB</span>
+              <span class="shop-hours-text" id="shopHoursText">Jam buka: 06.30 – 22.00 WIB</span>
             </div>
 
             <div class="shop-address-block">
@@ -677,14 +676,6 @@
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
             ></iframe>
-          </div>
-        </div>
-
-        <!-- Galeri Hasil Toko (otomatis disembunyikan bila masih kosong di data.js) -->
-        <div class="shop-subblock" id="shopGalleryBlock">
-          <h3 class="shop-subtitle reveal-up">Galeri Hasil MAD STUDIO PRINT</h3>
-          <div class="shop-gallery-grid" id="shopGalleryGrid">
-            <!-- Diisi otomatis dari data.js -->
           </div>
         </div>
       </div>
@@ -983,8 +974,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
 
-  <!-- Data & Interaksi Website -->
-  <script src="data.js" defer></script>
-  <script src="script.js" defer></script>
+  <!-- Data & Interaksi Website (cache-busting agar selalu muat versi terbaru) -->
+  <script src="data.js?v=20261216v3" defer></script>
+  <script src="script.js?v=20261216v3" defer></script>
 </body>
 </html>
