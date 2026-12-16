@@ -86,7 +86,22 @@ window.SITE_DATA = {
   // 3. DAFTAR KARYA LENGKAP (Seluruh karya utama dari folder Google Drive PORTOFOLIO)
   // --------------------------------------------------------------------------
   portfolio: [
-    // --- EVENT & DOKUMENTASI + VIDEO + MOTION GRAPHICS (19 VIDEO) ---
+    // --- EVENT & DOKUMENTASI + VIDEO + MOTION GRAPHICS (20 PURE VIDEO) ---
+    {
+      id: "karya-0",
+      title: "Nganjuk Mantu 2026 — After Movie",
+      category: "Event & Dokumentasi",
+      type: "video",
+      tools: ["Adobe Premiere Pro", "DaVinci Resolve"],
+      thumbnail: "https://drive.google.com/thumbnail?id=1col1HsIlUdd6g-UQH21O5CAXVfdD5HYm&sz=w800",
+      fallbackThumbnail: "assets/event-1.webp",
+      width: 640,
+      height: 360,
+      alt: "After Movie Nganjuk Mantu 2026",
+      videoType: "gdrive",
+      videoSrc: "https://drive.google.com/file/d/1col1HsIlUdd6g-UQH21O5CAXVfdD5HYm/view",
+      description: "Video after movie dokumentasi acara Nganjuk Mantu 2026 — diputar langsung di website."
+    },
     {
       id: "karya-1",
       title: "Sparkling Nganjuk Carnival 2026 — After Movie",
@@ -732,54 +747,9 @@ window.SITE_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 3A. SOROTAN REELS & POSTINGAN INSTAGRAM
-  // Catatan: Instagram membatasi pemutaran langsung Reels di luar aplikasi IG;
-  // untuk pemutaran langsung di dalam web, upload file .mp4 ke Google Drive VIDEO.
+  // 3A. SOROTAN REELS INSTAGRAM (Dinonaktifkan agar semua pemutaran pure video)
   // --------------------------------------------------------------------------
-  instagramWorks: [
-    {
-      id: "ig-nganjuk-mantu",
-      label: "Nganjuk Mantu 2026 — After Movie Reel",
-      type: "Reel Event 2026",
-      url: "https://www.instagram.com/reel/Dg9zWwOxXHi/",
-      embedUrl: "https://www.instagram.com/reel/Dg9zWwOxXHi/embed/"
-    },
-    {
-      id: "ig-reel-1",
-      label: "Instagram Reel #1",
-      type: "Video Reel",
-      url: "https://www.instagram.com/reel/DgbxqamxgvP/",
-      embedUrl: "https://www.instagram.com/reel/DgbxqamxgvP/embed/"
-    },
-    {
-      id: "ig-reel-2",
-      label: "Instagram Reel #2",
-      type: "Video Reel",
-      url: "https://www.instagram.com/reel/DgSyCcoR9aG/",
-      embedUrl: "https://www.instagram.com/reel/DgSyCcoR9aG/embed/"
-    },
-    {
-      id: "ig-reel-3",
-      label: "Instagram Reel #3",
-      type: "Video Reel",
-      url: "https://www.instagram.com/reel/DgIkwiDRqJn/",
-      embedUrl: "https://www.instagram.com/reel/DgIkwiDRqJn/embed/"
-    },
-    {
-      id: "ig-reel-4",
-      label: "Instagram Reel #4",
-      type: "Video Reel",
-      url: "https://www.instagram.com/reel/De4cq35x1zO/",
-      embedUrl: "https://www.instagram.com/reel/De4cq35x1zO/embed/"
-    },
-    {
-      id: "ig-post-1",
-      label: "Foto Editan Instagram",
-      type: "Foto Editan",
-      url: "https://www.instagram.com/p/Dg-GbeVIFlw/",
-      embedUrl: "https://www.instagram.com/p/Dg-GbeVIFlw/embed/"
-    }
-  ],
+  instagramWorks: [],
 
   // --------------------------------------------------------------------------
   // 3B. AKUN BRAND MEDIA SOSIAL YANG PERNAH DIKELOLA (IG & TIKTOK)
@@ -821,13 +791,14 @@ window.SITE_DATA = {
       role: "DIT (Data Wrangler / Backup Media) & Video Editor After Movie",
       year: "2026",
       task: "Bertanggung jawab sebagai Data Wrangler (DIT) yang mengelola dan mencadangkan seluruh file rekaman dari kamera serta drone di lapangan, sekaligus menyunting video after movie acara.",
-      thumbnail: "assets/event-1.webp",
+      thumbnail: "https://drive.google.com/thumbnail?id=1col1HsIlUdd6g-UQH21O5CAXVfdD5HYm&sz=w800",
+      fallbackThumbnail: "assets/event-1.webp",
       width: 640,
       height: 360,
       alt: "Dokumentasi Nganjuk Mantu 2026",
       planetColor: "#22d3ee",
-      videoType: "instagram",
-      videoSrc: "https://www.instagram.com/reel/Dg9zWwOxXHi/"
+      videoType: "gdrive",
+      videoSrc: "https://drive.google.com/file/d/1col1HsIlUdd6g-UQH21O5CAXVfdD5HYm/view"
     },
     {
       id: "event-2",
