@@ -285,6 +285,125 @@ window.SITE_DATA = {
       height: 600,
       alt: "Perbandingan foto retouching wajah sebelum dan sesudah oleh Moch Sholeh",
       description: "Geser garis pembanding untuk melihat hasil skin retouching dan perapihan warna di Adobe Photoshop."
+    },
+    {
+      id: "karya-15",
+      title: "Photo Manipulation — ONIC Champion MPL ID S15",
+      category: "Foto Editing",
+      type: "image",
+      tools: ["Photoshop"],
+      thumbnail: "assets/karya-foto-2.jpg",
+      fullImage: "assets/karya-foto-2.jpg",
+      width: 768,
+      height: 960,
+      alt: "Poster manipulasi foto ONIC Champion MPL ID Season 15",
+      description: "Komposit foto, pencahayaan emas, dan tipografi 3D untuk poster esports ONIC Champion MPL ID Season 15."
+    },
+    {
+      id: "karya-16",
+      title: "Matchday Edit — Indonesia vs China",
+      category: "Foto Editing",
+      type: "image",
+      tools: ["Photoshop"],
+      thumbnail: "assets/karya-foto-4.jpg",
+      fullImage: "assets/karya-foto-4.jpg",
+      width: 768,
+      height: 960,
+      alt: "Poster matchday foto editing Timnas Indonesia vs China",
+      description: "Foto editing dan color grading poster pertandingan sepak bola Indonesia vs China."
+    },
+    {
+      id: "karya-17",
+      title: "Matchday Edit — Real Madrid vs Juventus",
+      category: "Foto Editing",
+      type: "image",
+      tools: ["Photoshop"],
+      thumbnail: "assets/karya-desain-6.jpg",
+      fullImage: "assets/karya-desain-6.jpg",
+      width: 768,
+      height: 960,
+      alt: "Poster manipulasi foto Real Madrid vs Juventus Club World Cup",
+      description: "Manipulasi foto, blending stadion, dan atmosfer sinematik untuk poster laga Real Madrid vs Juventus."
+    },
+    {
+      id: "karya-18",
+      title: "Photo Manipulation — Final UCL Inter vs PSG",
+      category: "Foto Editing",
+      type: "image",
+      tools: ["Photoshop"],
+      thumbnail: "assets/karya-foto-1.jpg",
+      fullImage: "assets/karya-foto-1.jpg",
+      width: 768,
+      height: 960,
+      alt: "Poster manipulasi foto Final Liga Champions Inter Milan vs PSG",
+      description: "Komposit multi-pemain dan pewarnaan kontras biru untuk poster Final UEFA Champions League."
+    },
+    {
+      id: "karya-19",
+      title: "Photo Collage — PSG Champions of Europe",
+      category: "Foto Editing",
+      type: "image",
+      tools: ["Photoshop"],
+      thumbnail: "assets/karya-foto-3.jpg",
+      fullImage: "assets/karya-foto-3.jpg",
+      width: 768,
+      height: 960,
+      alt: "Poster kolase foto PSG Champions of Europe",
+      description: "Pengolahan kolase foto tim, pencahayaan rim-light, dan efek konfeti menggunakan Adobe Photoshop."
+    },
+    {
+      id: "karya-20",
+      title: "Photo Manipulation — Hari Lahir Pancasila",
+      category: "Foto Editing",
+      type: "image",
+      tools: ["Photoshop"],
+      thumbnail: "assets/karya-foto-5.jpg",
+      fullImage: "assets/karya-foto-5.jpg",
+      width: 768,
+      height: 960,
+      alt: "Poster manipulasi foto peringatan Hari Lahir Pancasila",
+      description: "Manipulasi foto bertema nasionalisme untuk peringatan Hari Lahir Pancasila dengan teknik compositing dan pencahayaan atmosfer."
+    }
+  ],
+
+  // --------------------------------------------------------------------------
+  // 3A. SOROTAN REELS & POSTINGAN INSTAGRAM (Embed Resmi Langsung Tampil)
+  // --------------------------------------------------------------------------
+  instagramWorks: [
+    {
+      id: "ig-reel-1",
+      label: "Instagram Reel #1",
+      type: "Video Reel",
+      url: "https://www.instagram.com/reel/DgbxqamxgvP/",
+      embedUrl: "https://www.instagram.com/reel/DgbxqamxgvP/embed/"
+    },
+    {
+      id: "ig-reel-2",
+      label: "Instagram Reel #2",
+      type: "Video Reel",
+      url: "https://www.instagram.com/reel/DgSyCcoR9aG/",
+      embedUrl: "https://www.instagram.com/reel/DgSyCcoR9aG/embed/"
+    },
+    {
+      id: "ig-reel-3",
+      label: "Instagram Reel #3",
+      type: "Video Reel",
+      url: "https://www.instagram.com/reel/DgIkwiDRqJn/",
+      embedUrl: "https://www.instagram.com/reel/DgIkwiDRqJn/embed/"
+    },
+    {
+      id: "ig-reel-4",
+      label: "Instagram Reel #4",
+      type: "Video Reel",
+      url: "https://www.instagram.com/reel/De4cq35x1zO/",
+      embedUrl: "https://www.instagram.com/reel/De4cq35x1zO/embed/"
+    },
+    {
+      id: "ig-post-1",
+      label: "Foto Editan Instagram",
+      type: "Foto Editan",
+      url: "https://www.instagram.com/p/Dg-GbeVIFlw/",
+      embedUrl: "https://www.instagram.com/p/Dg-GbeVIFlw/embed/"
     }
   ],
 

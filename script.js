@@ -84,7 +84,27 @@
           url: `https://drive.google.com/file/d/${id}/preview`
         };
       }
-      return { kind: "iframe", url: cleanSrc };
+      if (type === "instagram" || /instagram\.com\/(reel|p)\//i.test(cleanSrc)) {
+      const match = cleanSrc.match(/instagram\.com\/(reel|p)\/([A-Za-z0-9_-]+)/i);
+      if (match) {
+        return {
+          kind: "iframe",
+          url: `https://www.instagram.com/${match[1]}/${match[2]}/embed/`
+        };
+      }
+    }
+
+    return { kind: "iframe", url: cleanSrc };
+    }
+
+    if (type === "instagram" || /instagram\.com\/(reel|p)\//i.test(cleanSrc)) {
+      const match = cleanSrc.match(/instagram\.com\/(reel|p)\/([A-Za-z0-9_-]+)/i);
+      if (match) {
+        return {
+          kind: "iframe",
+          url: `https://www.instagram.com/${match[1]}/${match[2]}/embed/`
+        };
+      }
     }
 
     return { kind: "iframe", url: cleanSrc };
@@ -355,6 +375,50 @@
     } else {
       videos.forEach((vid) => vid.play().catch(() => {}));
     }
+  }
+
+  // Render embed resmi Reels & Postingan Instagram
+  function renderInstagramShowcase() {
+    const grid = document.getElementById("igShowcaseGrid");
+    const section = document.getElementById("igShowcaseSection");
+    const items = DATA.instagramWorks || [];
+    if (!grid) return;
+    if (!items.length) {
+      if (section) section.hidden = true;
+      return;
+    }
+
+    grid.innerHTML = items
+      .map(
+        (item) => `
+        <article class="ig-embed-card stagger-card">
+          <div class="ig-embed-top">
+            <span class="ig-embed-badge">${escapeHtml(item.type)}</span>
+            <a
+              href="${escapeHtml(item.url)}"
+              target="_blank"
+              rel="noopener"
+              class="ig-embed-ext"
+              aria-label="Buka ${escapeHtml(item.label)} di Instagram"
+            >
+              Buka di Instagram ↗
+            </a>
+          </div>
+          <div class="ig-embed-frame-wrap">
+            <iframe
+              class="ig-embed-iframe"
+              src="${escapeHtml(item.embedUrl)}"
+              title="${escapeHtml(item.label)}"
+              loading="lazy"
+              allowtransparency="true"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </article>
+      `
+      )
+      .join("");
   }
 
   // Render daftar akun Instagram & TikTok brand yang pernah dikelola
@@ -1615,6 +1679,7 @@
 
     const staggerGroups = [
       "#portfolioGrid",
+      "#igShowcaseGrid",
       "#managedBrandsGrid",
       "#shopServicesGrid",
       "#shopGalleryGrid",
@@ -1937,6 +2002,7 @@
     hydrateProfileAndHero();
     renderPortfolioFilters();
     renderPortfolioGrid("Semua", false);
+    renderInstagramShowcase();
     renderManagedAccounts();
     renderEvents();
     renderShop();
