@@ -127,6 +127,10 @@ iframe {
   max-width: 100%;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 img {
   height: auto;
 }

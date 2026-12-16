@@ -25,14 +25,12 @@ window.SITE_DATA = {
     profileImage: "assets/profile.jpg",
     profileImageAlt: "Foto profil Moch Sholeh di dalam bingkai helm astronot",
 
-    // Showreel Hero:
-    // [UBAH KE TAGO FESTIVAL] Saat file video Tago Festival sudah diupload ke Drive atau assets/,
-    // cukup ganti videoSrc di bawah ini (atau ubah videoType ke "mp4" jika file lokal di assets/).
+    // Showreel Hero: langsung berputar otomatis muted loop + tombol Unmute
     showreel: {
-      videoType: "gdrive",
-      videoSrc: "https://drive.google.com/file/d/1QKpxUXHNBKO3FVa7wfqZtFzNlcB9cLZn/view",
-      poster: "assets/showreel-poster.webp",
-      caption: "After Movie Highlight — Sparkling Nganjuk Carnival 2026"
+      videoType: "mp4",
+      videoSrc: "assets/showreel-bpd.mp4",
+      poster: "https://drive.google.com/thumbnail?id=1liJvjJvPtuqFq4H52Bmnd9Vs1vmJ1-9Y&sz=w1000",
+      caption: "Bumper Bank BPD DIY (Jogja) — Showreel Moch Sholeh"
     },
 
     // Dua paragraf pendek di bagian Tentang
@@ -209,18 +207,19 @@ window.SITE_DATA = {
     },
     {
       id: "karya-8",
-      title: "Bumper Bank BPD",
+      title: "Bumper Bank BPD DIY (Jogja)",
       category: "Motion Graphics",
       type: "video",
       tools: ["After Effects", "Adobe Premiere Pro"],
+      previewVideo: "assets/showreel-bpd.mp4",
       thumbnail: "https://drive.google.com/thumbnail?id=1liJvjJvPtuqFq4H52Bmnd9Vs1vmJ1-9Y&sz=w800",
       fallbackThumbnail: "assets/karya-3.webp",
       width: 640,
       height: 360,
-      alt: "Video bumper korporat Bank BPD",
-      videoType: "gdrive",
-      videoSrc: "https://drive.google.com/file/d/1liJvjJvPtuqFq4H52Bmnd9Vs1vmJ1-9Y/view",
-      description: "Video bumper pembuka korporat untuk kebutuhan acara Bank BPD."
+      alt: "Video bumper korporat Bank BPD DIY Jogja",
+      videoType: "mp4",
+      videoSrc: "assets/showreel-bpd.mp4",
+      description: "Video bumper pembuka korporat untuk kebutuhan acara Bank BPD DIY (Jogja)."
     },
     {
       id: "karya-9",
