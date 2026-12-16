@@ -231,6 +231,35 @@
         }
 
         if (item.type === "video") {
+          const mediaInner = item.previewVideo
+            ? `
+                <video
+                  class="card-preview-video"
+                  src="${escapeHtml(item.previewVideo)}"
+                  poster="${escapeHtml(item.thumbnail)}"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  width="${item.width}"
+                  height="${item.height}"
+                ></video>
+                <span class="work-live-pill" aria-hidden="true">
+                  <span class="work-live-dot"></span>
+                  VIDEO
+                </span>
+              `
+            : `
+                <img
+                  src="${escapeHtml(item.thumbnail)}"
+                  ${item.fallbackThumbnail ? `onerror="this.onerror=null;this.src='${escapeHtml(item.fallbackThumbnail)}';"` : ""}
+                  alt="${escapeHtml(item.alt)}"
+                  width="${item.width}"
+                  height="${item.height}"
+                  loading="lazy"
+                />
+              `;
+
           return `
             <article class="work-card stagger-card tilt-card" data-work-id="${escapeHtml(item.id)}">
               <button
@@ -239,13 +268,7 @@
                 data-open-video="${escapeHtml(item.id)}"
                 aria-label="Putar video ${escapeHtml(item.title)}"
               >
-                <img
-                  src="${escapeHtml(item.thumbnail)}"
-                  alt="${escapeHtml(item.alt)}"
-                  width="${item.width}"
-                  height="${item.height}"
-                  loading="lazy"
-                />
+                ${mediaInner}
                 <span class="work-play-badge" aria-hidden="true">
                   <span class="work-play-circle">
                     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
@@ -294,6 +317,7 @@
 
     initBeforeAfterSliders(grid);
     initTiltAndTapEffects(grid);
+    initCardPreviewVideos(grid);
 
     // Animasi halus saat berganti filter kategori
     if (animateFilter && !prefersReducedMotion && window.gsap) {
@@ -303,6 +327,84 @@
         { opacity: 1, y: 0, scale: 1, duration: 0.42, stagger: 0.06, ease: "power2.out" }
       );
     }
+  }
+
+  // Putar preview video lokal hanya saat kartu masuk viewport (hemat baterai & tetap 60 fps)
+  let previewVideoObserver = null;
+  function initCardPreviewVideos(scope = document) {
+    const videos = scope.querySelectorAll("video.card-preview-video");
+    if (!videos.length || prefersReducedMotion) return;
+
+    if (previewVideoObserver) previewVideoObserver.disconnect();
+
+    if ("IntersectionObserver" in window) {
+      previewVideoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const vid = entry.target;
+            if (entry.isIntersecting && isTabVisible) {
+              vid.play().catch(() => {});
+            } else {
+              vid.pause();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      videos.forEach((vid) => previewVideoObserver.observe(vid));
+    } else {
+      videos.forEach((vid) => vid.play().catch(() => {}));
+    }
+  }
+
+  // Render daftar akun Instagram & TikTok brand yang pernah dikelola
+  function renderManagedAccounts() {
+    const grid = document.getElementById("managedBrandsGrid");
+    const section = document.getElementById("managedBrandsSection");
+    const accounts = DATA.managedAccounts || [];
+    if (!grid) return;
+    if (!accounts.length) {
+      if (section) section.hidden = true;
+      return;
+    }
+
+    const igIcon =
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>';
+    const tiktokIcon =
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>';
+
+    grid.innerHTML = accounts
+      .map(
+        (acc) => `
+        <article class="brand-account-card stagger-card">
+          <div>
+            <h4 class="brand-account-name">${escapeHtml(acc.name)}</h4>
+            <p class="brand-account-role">${escapeHtml(acc.role)}</p>
+          </div>
+          <div class="brand-social-links">
+            ${
+              acc.instagramUrl
+                ? `<a href="${escapeHtml(acc.instagramUrl)}" target="_blank" rel="noopener" class="brand-social-btn" aria-label="Buka Instagram ${escapeHtml(acc.instagramHandle)}">
+                    ${igIcon}
+                    <span>${escapeHtml(acc.instagramHandle)}</span>
+                    <span class="brand-social-badge">IG</span>
+                  </a>`
+                : ""
+            }
+            ${
+              acc.tiktokUrl
+                ? `<a href="${escapeHtml(acc.tiktokUrl)}" target="_blank" rel="noopener" class="brand-social-btn" aria-label="Buka TikTok ${escapeHtml(acc.tiktokHandle)}">
+                    ${tiktokIcon}
+                    <span>${escapeHtml(acc.tiktokHandle)}</span>
+                    <span class="brand-social-badge">TikTok</span>
+                  </a>`
+                : ""
+            }
+          </div>
+        </article>
+      `
+      )
+      .join("");
   }
 
   function renderEvents() {
@@ -1513,6 +1615,7 @@
 
     const staggerGroups = [
       "#portfolioGrid",
+      "#managedBrandsGrid",
       "#shopServicesGrid",
       "#shopGalleryGrid",
       "#aboutStats",
@@ -1834,9 +1937,18 @@
     hydrateProfileAndHero();
     renderPortfolioFilters();
     renderPortfolioGrid("Semua", false);
+    renderManagedAccounts();
     renderEvents();
     renderShop();
     renderAboutAndContact();
+
+    // Jeda video latar saat tab tidak aktif agar hemat performa
+    document.addEventListener("visibilitychange", () => {
+      document.querySelectorAll("video.card-preview-video, #showreelVideo").forEach((vid) => {
+        if (document.hidden) vid.pause();
+        else if (vid.id === "showreelVideo" && vid.src) vid.play().catch(() => {});
+      });
+    });
 
     initLoader();
     initSoundToggle();

@@ -2,10 +2,10 @@
  * ============================================================================
  * DATA KONTEN PORTOFOLIO MOCH SHOLEH & MAD STUDIO PRINT
  * ============================================================================
- * Anda cukup mengubah isi file ini untuk memperbarui teks, karya, pengalaman
- * event, layanan toko, galeri, ulasan, dan tautan tanpa menyentuh index.html.
+ * Anda cukup mengubah isi file ini untuk memperbarui teks, karya, akun brand,
+ * pengalaman event, layanan toko, galeri, ulasan, dan tautan tanpa menyentuh HTML.
  *
- * Cari tanda "[ISI" untuk menemukan bagian yang perlu Anda lengkapi sendiri.
+ * Cari tanda "[ISI" untuk menemukan sisa bagian yang masih bisa Anda lengkapi.
  */
 
 window.SITE_DATA = {
@@ -16,34 +16,31 @@ window.SITE_DATA = {
     name: "Moch Sholeh",
     // Teks yang diketik bergantian di bagian Hero
     typingRoles: ["Video Editor", "Graphic Designer", "Content Creator"],
-    // [UBAH] Ganti dengan satu kalimat singkat tentang gaya editing Anda
-    heroTagline: "[ISI: kalimat tentang gaya editing saya]",
+    // Kalimat singkat hero (bisa diubah sesuai gaya editing Anda)
+    heroTagline:
+      "Mengubah ide dan rekaman mentah menjadi konten visual yang rapi, dinamis, dan siap tayang untuk brand, media sosial, maupun event.",
     location: "Nganjuk, Jawa Timur, Indonesia",
     education: "S1 Teknologi Informasi (Visual Effects), Universitas AMIKOM Yogyakarta, lulus 2025",
     email: "moch.sholeh2912@gmail.com",
     whatsappNumber: "6285336319490",
     whatsappDisplay: "085336319490",
     linkedinUrl: "https://www.linkedin.com/in/moch-sholeh-bb2095282/",
-    // [UBAH] Ganti file assets/CV-Moch-Sholeh.pdf dengan CV asli Anda
     cvPath: "assets/CV-Moch-Sholeh.pdf",
-    // [UBAH] Ganti file assets/profile.jpg dengan foto profil Anda (rasio 1:1)
     profileImage: "assets/profile.jpg",
     profileImageAlt: "Foto profil Moch Sholeh di dalam bingkai helm astronot",
 
-    // Showreel Hero (30-60 detik, autoplay muted loop)
+    // Showreel Hero (langsung berputar otomatis muted loop + tombol Unmute)
     showreel: {
-      // [UBAH] Masukkan file showreel .mp4 ke folder assets/, lalu isi "assets/showreel.mp4"
-      videoSrc: "",
-      // [UBAH] Gambar sampul sebelum video berjalan
+      // [UBAH] Bisa diganti kapan saja dengan file showreel kompilasi Anda di folder assets/
+      videoSrc: "assets/video-asus-rog.mp4",
       poster: "assets/showreel-poster.webp",
-      caption: "Showreel 30–60 detik — Moch Sholeh"
+      caption: "Showreel & Video Editing Highlight — Moch Sholeh"
     },
 
     // Dua paragraf pendek di bagian Tentang
-    // [UBAH] Lengkapi teks di dalam tanda [ISI: ...] sesuai pengalaman asli Anda
     aboutParagraphs: [
-      "[ISI: pengalaman jujur, misalnya mengelola 5 akun brand di PT. Kong Akademi dan memproduksi 5 konten per hari]. Saya lulusan S1 Teknologi Informasi (spesialisasi Visual Effects) dari Universitas AMIKOM Yogyakarta (2025) yang berbasis di Nganjuk, Jawa Timur, dan juga mengelola studio foto serta percetakan MAD STUDIO PRINT.",
-      "Saya sudah mengerjakan liputan dan dokumentasi event langsung di lapangan, dari peliputan sampai penyuntingan akhir. [ISI: jelaskan singkat cara Anda bekerja dari brief, proses editing, sampai hasil akhir]."
+      "Saya Moch Sholeh, lulusan S1 Teknologi Informasi (spesialisasi Visual Effects) dari Universitas AMIKOM Yogyakarta (2025) yang berbasis di Nganjuk, Jawa Timur. Saya berpengalaman mengelola konten media sosial multi-brand di PT. Kong Akademi—mulai dari riset tren, penulisan naskah Reels, storyboard, hingga produksi visual dan desain—serta menjalankan usaha studio foto dan percetakan MAD STUDIO PRINT.",
+      "Saya sudah mengerjakan liputan dan dokumentasi event langsung di lapangan, dari peliputan sampai penyuntingan akhir. Terbiasa bekerja dengan tenggat waktu ketat, koordinasi lintas tim, dan menjaga konsistensi gaya visual di setiap platform."
     ],
 
     // Daftar tools (ditampilkan sebagai badge melayang tanpa persentase)
@@ -55,8 +52,7 @@ window.SITE_DATA = {
       "CorelDRAW"
     ],
 
-    // Statistik angka count-up (menggunakan data nyata dari profil & toko;
-    // [UBAH] Anda bisa mengubah angka/label sesuai data asli Anda)
+    // Statistik angka count-up (berdasarkan data nyata di halaman ini)
     stats: [
       { value: 5, suffix: "", label: "Tools Kreatif Utama" },
       { value: 3, suffix: "", label: "Event Besar Diliput" },
@@ -84,127 +80,241 @@ window.SITE_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 3. DAFTAR KARYA (8 contoh: 4 video, 3 desain grafis, 1 before/after)
+  // 3. DAFTAR KARYA (Langsung diambil dari Google Drive Portofolio Moch Sholeh)
   // --------------------------------------------------------------------------
-  // Petunjuk videoType:
-  // - "youtube" : isi videoSrc dengan URL YouTube (watch?v=... / youtu.be/... / embed/...)
-  // - "gdrive"  : isi videoSrc dengan URL Google Drive (file/d/ID/view atau /preview)
-  // - "mp4"     : isi videoSrc dengan path lokal, misal "assets/video-1.mp4"
+  // Catatan:
+  // - Item video dengan `previewVideo` (.mp4 lokal) langsung menampilkan video bergerak di kartu!
+  // - Item video Google Drive menampilkan thumbnail frame asli dari Drive + modal pemutar video.
   portfolio: [
     {
       id: "karya-1",
-      title: "Judul Proyek 1",
+      title: "ASUS ROG — Commercial Edit",
       category: "Video",
       type: "video",
       tools: ["Adobe Premiere Pro", "After Effects"],
+      previewVideo: "assets/video-asus-rog.mp4",
       thumbnail: "assets/karya-1.webp",
       width: 640,
       height: 360,
-      alt: "Thumbnail video Judul Proyek 1",
-      videoType: "youtube",
-      // [UBAH] Isi tautan YouTube / Google Drive / file .mp4 Anda
-      videoSrc: "",
-      description: "[ISI: deskripsi singkat Judul Proyek 1]"
+      alt: "Video editing komersial ASUS ROG oleh Moch Sholeh",
+      videoType: "mp4",
+      videoSrc: "assets/video-asus-rog.mp4",
+      description: "Video editing bergaya komersial produk ASUS ROG dengan transisi dinamis dan pacing cepat."
     },
     {
       id: "karya-2",
-      title: "Judul Proyek 2",
-      category: "Video",
-      type: "video",
-      tools: ["Adobe Premiere Pro", "CapCut"],
-      thumbnail: "assets/karya-2.webp",
-      width: 640,
-      height: 360,
-      alt: "Thumbnail video Judul Proyek 2",
-      videoType: "gdrive",
-      // [UBAH] Isi tautan Google Drive / YouTube / file .mp4 Anda
-      videoSrc: "",
-      description: "[ISI: deskripsi singkat Judul Proyek 2]"
-    },
-    {
-      id: "karya-3",
-      title: "Judul Proyek 3",
+      title: "VFX 3D Camera Tracking",
       category: "Motion Graphics",
       type: "video",
-      tools: ["After Effects", "Photoshop"],
+      tools: ["After Effects", "Adobe Premiere Pro"],
+      previewVideo: "assets/video-vfx-tracking.mp4",
       thumbnail: "assets/karya-3.webp",
       width: 640,
       height: 360,
-      alt: "Thumbnail motion graphics Judul Proyek 3",
-      videoType: "youtube",
-      // [UBAH] Isi tautan video Motion Graphics Anda
-      videoSrc: "",
-      description: "[ISI: deskripsi singkat Judul Proyek 3]"
+      alt: "Demo VFX 3D Camera Tracking oleh Moch Sholeh",
+      videoType: "mp4",
+      videoSrc: "assets/video-vfx-tracking.mp4",
+      description: "Eksplorasi visual effects dan 3D camera tracking menggunakan Adobe After Effects."
+    },
+    {
+      id: "karya-3",
+      title: "Logo Motion Animation",
+      category: "Motion Graphics",
+      type: "video",
+      tools: ["After Effects", "CorelDRAW"],
+      previewVideo: "assets/video-logo-motion.mp4",
+      thumbnail: "assets/karya-3.webp",
+      width: 640,
+      height: 360,
+      alt: "Animasi bumper logo motion graphics oleh Moch Sholeh",
+      videoType: "mp4",
+      videoSrc: "assets/video-logo-motion.mp4",
+      description: "Animasi intro/bumper logo untuk kebutuhan branding dan pembuka video."
     },
     {
       id: "karya-4",
-      title: "Judul Proyek 4",
-      category: "Event & Dokumentasi",
+      title: "VIGILANTE — Video Edit",
+      category: "Video",
       type: "video",
       tools: ["Adobe Premiere Pro", "After Effects"],
-      thumbnail: "assets/karya-4.webp",
+      thumbnail: "https://drive.google.com/thumbnail?id=1Q7ejbGeaoZ24jK07q0r9JmOmYh5q9jju&sz=w800",
+      fallbackThumbnail: "assets/karya-2.webp",
       width: 640,
       height: 360,
-      alt: "Thumbnail video dokumentasi Judul Proyek 4",
-      videoType: "mp4",
-      // [UBAH] Isi path file .mp4 atau ubah videoType ke "youtube"/"gdrive"
-      videoSrc: "",
-      description: "[ISI: deskripsi singkat Judul Proyek 4]"
+      alt: "Video edit VIGILANTE oleh Moch Sholeh",
+      videoType: "gdrive",
+      videoSrc: "https://drive.google.com/file/d/1Q7ejbGeaoZ24jK07q0r9JmOmYh5q9jju/view",
+      description: "Penyuntingan video sinematik VIGILANTE — klik untuk memutar langsung dari Google Drive."
     },
     {
       id: "karya-5",
-      title: "Judul Proyek 5",
-      category: "Desain Grafis",
-      type: "image",
-      tools: ["Photoshop", "CorelDRAW"],
-      thumbnail: "assets/karya-5.webp",
-      fullImage: "assets/karya-5.webp",
-      width: 600,
-      height: 450,
-      alt: "Karya desain grafis Judul Proyek 5",
-      description: "[ISI: deskripsi singkat Judul Proyek 5]"
+      title: "Ucapan Hari Raya — Motion Graphics",
+      category: "Motion Graphics",
+      type: "video",
+      tools: ["After Effects", "Photoshop"],
+      thumbnail: "https://drive.google.com/thumbnail?id=1cibrc_JOrWh7g_upeeBRVyrBx8OEA_9z&sz=w800",
+      fallbackThumbnail: "assets/karya-3.webp",
+      width: 640,
+      height: 360,
+      alt: "Video motion graphics Ucapan Hari Raya oleh Moch Sholeh",
+      videoType: "gdrive",
+      videoSrc: "https://drive.google.com/file/d/1cibrc_JOrWh7g_upeeBRVyrBx8OEA_9z/view",
+      description: "Video animasi motion graphics ucapan Hari Raya untuk publikasi media sosial."
     },
     {
       id: "karya-6",
-      title: "Judul Proyek 6",
-      category: "Desain Grafis",
-      type: "image",
-      tools: ["CorelDRAW", "Photoshop"],
-      thumbnail: "assets/karya-6.webp",
-      fullImage: "assets/karya-6.webp",
-      width: 600,
-      height: 450,
-      alt: "Karya desain grafis Judul Proyek 6",
-      description: "[ISI: deskripsi singkat Judul Proyek 6]"
+      title: "Bumper Mobile Legends & Bank BPD",
+      category: "Video",
+      type: "video",
+      tools: ["Adobe Premiere Pro", "After Effects"],
+      thumbnail: "https://drive.google.com/thumbnail?id=1L0HfpssUFe4XsOufN5HwYdG0kgQsq8r0&sz=w800",
+      fallbackThumbnail: "assets/karya-1.webp",
+      width: 640,
+      height: 360,
+      alt: "Video bumper animasi oleh Moch Sholeh",
+      videoType: "gdrive",
+      videoSrc: "https://drive.google.com/file/d/1L0HfpssUFe4XsOufN5HwYdG0kgQsq8r0/view",
+      description: "Video bumper energik untuk opening acara dan konten gaming/event."
     },
     {
       id: "karya-7",
-      title: "Judul Proyek 7",
-      category: "Desain Grafis",
-      type: "image",
-      tools: ["Photoshop"],
-      thumbnail: "assets/karya-7.webp",
-      fullImage: "assets/karya-7.webp",
-      width: 600,
-      height: 450,
-      alt: "Karya desain grafis Judul Proyek 7",
-      description: "[ISI: deskripsi singkat Judul Proyek 7]"
+      title: "Short Movie — The Enigmatic Chronicles (AMICTA)",
+      category: "Event & Dokumentasi",
+      type: "video",
+      tools: ["Adobe Premiere Pro", "After Effects"],
+      thumbnail: "https://drive.google.com/thumbnail?id=1Fk3aA-1p_a1HmpechyuQ0dydNIQzhfeJ&sz=w800",
+      fallbackThumbnail: "assets/karya-4.webp",
+      width: 640,
+      height: 360,
+      alt: "Film pendek The Enigmatic Chronicles AMICTA",
+      videoType: "gdrive",
+      videoSrc: "https://drive.google.com/file/d/1Fk3aA-1p_a1HmpechyuQ0dydNIQzhfeJ/view",
+      description: "Proyek film pendek The Enigmatic Chronicles untuk kompetisi AMICTA."
     },
     {
       id: "karya-8",
-      title: "Judul Proyek 8",
+      title: "Desa Jaga Ruang — Video Dokumentasi",
+      category: "Event & Dokumentasi",
+      type: "video",
+      tools: ["Adobe Premiere Pro", "CapCut"],
+      thumbnail: "https://drive.google.com/thumbnail?id=1ekof2S5XhuzwGXedsAS0rXjnbfNhhfnp&sz=w800",
+      fallbackThumbnail: "assets/karya-4.webp",
+      width: 640,
+      height: 360,
+      alt: "Video dokumentasi Desa Jaga Ruang",
+      videoType: "gdrive",
+      videoSrc: "https://drive.google.com/file/d/1ekof2S5XhuzwGXedsAS0rXjnbfNhhfnp/view",
+      description: "Liputan dan penyuntingan dokumentasi lapangan Desa Jaga Ruang."
+    },
+    {
+      id: "karya-9",
+      title: "Best Concept Art — Srikandhi The Exile",
+      category: "Desain Grafis",
+      type: "image",
+      tools: ["Photoshop", "CorelDRAW"],
+      thumbnail: "assets/karya-desain-1.jpg",
+      fullImage: "assets/karya-desain-1.jpg",
+      width: 960,
+      height: 960,
+      alt: "Desain poster Best of the Best Concept Art Srikandhi The Exile",
+      description: "Desain publikasi Best of the Best Concept Art — The Mini Art of the Srikandhi The Exile."
+    },
+    {
+      id: "karya-10",
+      title: "Poster Promo Burger — Origin Altaste",
+      category: "Desain Grafis",
+      type: "image",
+      tools: ["Photoshop", "CorelDRAW"],
+      thumbnail: "assets/karya-desain-2.jpg",
+      fullImage: "assets/karya-desain-2.jpg",
+      width: 768,
+      height: 960,
+      alt: "Poster promosi kuliner Burger Origin Altaste",
+      description: "Desain poster promosi kuliner F&B dengan komposisi warna hangat dan tipografi tegas."
+    },
+    {
+      id: "karya-11",
+      title: "Poster Film — AFRAID",
+      category: "Desain Grafis",
+      type: "image",
+      tools: ["Photoshop"],
+      thumbnail: "assets/karya-desain-3.jpg",
+      fullImage: "assets/karya-desain-3.jpg",
+      width: 960,
+      height: 960,
+      alt: "Poster film pendek AFRAID oleh Moch Sholeh",
+      description: "Desain poster resmi film pendek AFRAID (Moch Sholeh sebagai Editor)."
+    },
+    {
+      id: "karya-12",
+      title: "UI/UX Mobile Apps — Fotogenic Photobooth",
+      category: "Desain Grafis",
+      type: "image",
+      tools: ["Photoshop", "CorelDRAW"],
+      thumbnail: "assets/karya-desain-4.jpg",
+      fullImage: "assets/karya-desain-4.jpg",
+      width: 960,
+      height: 540,
+      alt: "Desain landing page aplikasi mobile Fotogenic Photobooth",
+      description: "Presentasi desain tampilan aplikasi mobile untuk layanan photobooth interaktif."
+    },
+    {
+      id: "karya-13",
+      title: "Poster Produk — Herbisida Weiko (Agritim)",
+      category: "Desain Grafis",
+      type: "image",
+      tools: ["Photoshop", "CorelDRAW"],
+      thumbnail: "assets/karya-desain-5.jpg",
+      fullImage: "assets/karya-desain-5.jpg",
+      width: 640,
+      height: 960,
+      alt: "Desain poster produk Herbisida Weiko Agritim",
+      description: "Desain materi promosi produk pertanian Herbisida Weiko 330 EC untuk klien Agritim."
+    },
+    {
+      id: "karya-14",
+      title: "Retouching Wajah — Before / After",
       category: "Foto Editing",
       type: "before-after",
       tools: ["Photoshop"],
-      // [UBAH] Ganti gambar sebelum & sesudah editing di folder assets/
-      beforeImage: "assets/karya-8-before.webp",
-      afterImage: "assets/karya-8-after.webp",
+      beforeImage: "assets/karya-8-before.jpg",
+      afterImage: "assets/karya-8-after.jpg",
       beforeLabel: "Before",
       afterLabel: "After",
-      width: 640,
-      height: 400,
-      alt: "Perbandingan foto editing sebelum dan sesudah Judul Proyek 8",
-      description: "[ISI: deskripsi singkat retouch dan color grading Judul Proyek 8]"
+      width: 600,
+      height: 600,
+      alt: "Perbandingan foto retouching wajah sebelum dan sesudah oleh Moch Sholeh",
+      description: "Geser garis pembanding untuk melihat hasil skin retouching dan perapihan warna di Adobe Photoshop."
+    }
+  ],
+
+  // --------------------------------------------------------------------------
+  // 3B. AKUN BRAND MEDIA SOSIAL YANG PERNAH DIKELOLA (IG & TIKTOK)
+  // --------------------------------------------------------------------------
+  managedAccounts: [
+    {
+      name: "Sekolah Freelancer",
+      role: "Content Creator & Video Editor",
+      instagramHandle: "@sekolah_freelancer",
+      instagramUrl: "https://www.instagram.com/sekolah_freelancer/",
+      tiktokHandle: "@sekolah_freelancer",
+      tiktokUrl: "https://www.tiktok.com/@sekolah_freelancer"
+    },
+    {
+      name: "Sekolah Digital dr. Wahidin",
+      role: "Content Creator & Social Media",
+      instagramHandle: "@sekolahdigital.drwahidin",
+      instagramUrl: "https://www.instagram.com/sekolahdigital.drwahidin/",
+      tiktokHandle: "@smkdigital.drwahidin",
+      tiktokUrl: "https://www.tiktok.com/@smkdigital.drwahidin"
+    },
+    {
+      name: "Lembar Pintar",
+      role: "Reels, Storyboard & Carousel Content",
+      instagramHandle: "@lembarpintarcanva",
+      instagramUrl: "https://www.instagram.com/lembarpintarcanva/",
+      tiktokHandle: "@lembarpintar",
+      tiktokUrl: "https://www.tiktok.com/@lembarpintar"
     }
   ],
 
@@ -216,8 +326,7 @@ window.SITE_DATA = {
       id: "event-1",
       name: "Nganjuk Mantu 2026",
       role: "Video Editor",
-      // [UBAH] Isi tahun pelaksanaan
-      year: "[ISI]",
+      year: "2026",
       // [UBAH] Isi satu kalimat tugas Anda pada event ini
       task: "[ISI: satu kalimat tugas saya di Nganjuk Mantu 2026]",
       thumbnail: "assets/event-1.webp",
@@ -307,7 +416,6 @@ window.SITE_DATA = {
       {
         title: "Print dan Fotocopy",
         icon: "printer",
-        // [UBAH] Isi keterangan singkat layanan
         description: "[ISI: keterangan singkat layanan Print dan Fotocopy]"
       },
       {
@@ -419,14 +527,13 @@ window.SITE_DATA = {
   },
 
   // --------------------------------------------------------------------------
-  // 6. TIMELINE PENGALAMAN (Terbaru ke Terlama)
+  // 6. TIMELINE PENGALAMAN (Terbaru ke Terlama — diperbarui sesuai CV)
   // --------------------------------------------------------------------------
-  // [UBAH] Lengkapi tahun pada setiap entri di bawah ini
   experience: [
     {
       title: "Nganjuk Mantu 2026",
       role: "Video Editor",
-      year: "[ISI]"
+      year: "2026"
     },
     {
       title: "Tago Festival",
@@ -441,22 +548,22 @@ window.SITE_DATA = {
     {
       title: "PT. Kong Akademi",
       role: "Content Creator",
-      year: "[ISI]"
+      year: "Sep 2025 – Jul 2026"
     },
     {
       title: "PT. Dipdop Universe",
       role: "Magang Desain Grafis",
-      year: "[ISI]"
+      year: "Jun 2025 – Jul 2025"
     },
     {
       title: "CV. Parama Creative",
-      role: "Freelance",
-      year: "[ISI]"
+      role: "Freelance Creative",
+      year: "2024 – 2025"
     },
     {
       title: "Universitas AMIKOM Yogyakarta",
       role: "S1 Teknologi Informasi (Visual Effects)",
-      year: "[ISI] – 2025"
+      year: "Lulus 2025"
     }
   ]
 };
