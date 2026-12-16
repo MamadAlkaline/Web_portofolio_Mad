@@ -555,27 +555,19 @@
          ====================================================================== -->
     <section id="toko" class="section shop-section">
       <div class="container">
-        <!-- Logo 3 baris bertumpuk + huruf O lensa kamera berputar -->
+        <!-- Logo resmi MAD STUDIO PRINT -->
         <div class="shop-hero reveal-up">
           <span class="shop-badge">Bisnis Studio Foto &amp; Percetakan</span>
-          <h2 class="mad-logo" aria-label="MAD STUDIO PRINT">
-            <span class="mad-line mad-white">MAD</span>
-            <span class="mad-line mad-yellow">
-              STUDI<span class="lens-o" aria-hidden="true">
-                <svg viewBox="0 0 64 64" width="1em" height="1em" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="32" cy="32" r="27" fill="#0f172a" stroke="#facc15" stroke-width="5"/>
-                  <circle cx="32" cy="32" r="19" fill="#1e293b" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
-                  <!-- Bilah diafragma lensa -->
-                  <path d="M32 15L42 25L32 23Z" fill="#facc15" opacity="0.9"/>
-                  <path d="M49 32L39 42L41 32Z" fill="#facc15" opacity="0.9"/>
-                  <path d="M32 49L22 39L32 41Z" fill="#facc15" opacity="0.9"/>
-                  <path d="M15 32L25 22L23 32Z" fill="#facc15" opacity="0.9"/>
-                  <circle cx="32" cy="32" r="8" fill="#090d1f" stroke="#facc15" stroke-width="2"/>
-                  <circle cx="29" cy="29" r="2.5" fill="#ffffff" opacity="0.85"/>
-                </svg>
-              </span>
-            </span>
-            <span class="mad-line mad-white">PRINT</span>
+          <h2 class="mad-logo-heading">
+            <span class="sr-only">MAD STUDIO PRINT</span>
+            <img
+              src="assets/logo-mad-studio-print.png"
+              alt="Logo MAD STUDIO PRINT"
+              width="640"
+              height="499"
+              loading="lazy"
+              class="mad-logo-img"
+            />
           </h2>
           <p class="shop-tagline" id="shopTagline">
             Studio foto, cetak foto, pas foto, dan percetakan di Nganjuk.
@@ -688,8 +680,8 @@
           </div>
         </div>
 
-        <!-- Galeri Hasil Toko (grid kecil, pakai Lightbox yang sama dengan Karya) -->
-        <div class="shop-subblock">
+        <!-- Galeri Hasil Toko (otomatis disembunyikan bila masih kosong di data.js) -->
+        <div class="shop-subblock" id="shopGalleryBlock">
           <h3 class="shop-subtitle reveal-up">Galeri Hasil MAD STUDIO PRINT</h3>
           <div class="shop-gallery-grid" id="shopGalleryGrid">
             <!-- Diisi otomatis dari data.js -->
@@ -938,8 +930,9 @@
     <div class="modal-dialog modal-video-dialog">
       <div class="modal-header">
         <h3 id="videoModalTitle" class="modal-title">Judul Video</h3>
-        <button type="button" class="modal-close" id="closeVideoModal" aria-label="Tutup pemutar video">
-          &times;
+        <button type="button" class="modal-close modal-close-labeled" id="closeVideoModal" aria-label="Tutup pemutar video">
+          <span>Tutup</span>
+          <span aria-hidden="true">&times;</span>
         </button>
       </div>
       <div class="modal-video-body" id="videoModalBody">

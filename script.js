@@ -127,7 +127,23 @@
     if (heroTagline) heroTagline.textContent = p.heroTagline;
     if (showreelCaption) showreelCaption.textContent = p.showreel.caption;
 
-    if (showreelVideo && p.showreel.videoSrc) {
+    const showreelViewport = showreelVideo ? showreelVideo.parentElement : null;
+
+    if (p.showreel.videoSrc && p.showreel.videoType && p.showreel.videoType !== "mp4") {
+      const parsed = parseVideoEmbed(p.showreel.videoType, p.showreel.videoSrc);
+      if (parsed && parsed.kind === "iframe" && showreelViewport) {
+        if (showreelVideo) showreelVideo.hidden = true;
+        if (showreelPlaceholder) showreelPlaceholder.hidden = true;
+        if (showreelMuteBtn) showreelMuteBtn.hidden = true;
+        const iframe = document.createElement("iframe");
+        iframe.className = "showreel-iframe";
+        iframe.src = parsed.url;
+        iframe.title = p.showreel.caption || "Showreel Moch Sholeh";
+        iframe.allow = "autoplay; fullscreen; picture-in-picture";
+        iframe.allowFullscreen = true;
+        showreelViewport.appendChild(iframe);
+      }
+    } else if (showreelVideo && p.showreel.videoSrc) {
       showreelVideo.poster = p.showreel.poster;
       showreelVideo.src = p.showreel.videoSrc;
       if (showreelPlaceholder) showreelPlaceholder.hidden = true;
@@ -484,6 +500,7 @@
             <div class="mission-thumb">
               <img
                 src="${escapeHtml(ev.thumbnail)}"
+                ${ev.fallbackThumbnail ? `onerror="this.onerror=null;this.src='${escapeHtml(ev.fallbackThumbnail)}';"` : ""}
                 alt="${escapeHtml(ev.alt)}"
                 width="${ev.width}"
                 height="${ev.height}"
@@ -608,30 +625,36 @@
       initTiltAndTapEffects(servicesGrid);
     }
 
-    // 6 Galeri Hasil Toko (pakai Lightbox yang sama)
+    // Galeri Hasil Toko (sembunyikan otomatis jika masih kosong)
+    const galleryBlock = document.getElementById("shopGalleryBlock");
     if (galleryGrid) {
-      galleryGrid.innerHTML = s.gallery
-        .map(
-          (img) => `
-          <button
-            type="button"
-            class="gallery-item-btn stagger-card"
-            data-open-lightbox="shop"
-            data-lightbox-id="${escapeHtml(img.id)}"
-            aria-label="Perbesar ${escapeHtml(img.title)}"
-          >
-            <img
-              src="${escapeHtml(img.thumbnail)}"
-              alt="${escapeHtml(img.alt)}"
-              width="${img.width}"
-              height="${img.height}"
-              loading="lazy"
-            />
-            <span class="gallery-item-caption">${escapeHtml(img.title)}</span>
-          </button>
-        `
-        )
-        .join("");
+      if (!s.gallery || !s.gallery.length) {
+        if (galleryBlock) galleryBlock.hidden = true;
+      } else {
+        if (galleryBlock) galleryBlock.hidden = false;
+        galleryGrid.innerHTML = s.gallery
+          .map(
+            (img) => `
+            <button
+              type="button"
+              class="gallery-item-btn stagger-card"
+              data-open-lightbox="shop"
+              data-lightbox-id="${escapeHtml(img.id)}"
+              aria-label="Perbesar ${escapeHtml(img.title)}"
+            >
+              <img
+                src="${escapeHtml(img.thumbnail)}"
+                alt="${escapeHtml(img.alt)}"
+                width="${img.width}"
+                height="${img.height}"
+                loading="lazy"
+              />
+              <span class="gallery-item-caption">${escapeHtml(img.title)}</span>
+            </button>
+          `
+          )
+          .join("");
+      }
     }
   }
 
@@ -1264,11 +1287,17 @@
       "a, button, input, textarea, .work-card, .flip-card, .gallery-item-btn, [role='button']";
 
     document.addEventListener("mouseover", (e) => {
+      if (e.target.closest("iframe")) {
+        document.body.classList.add("over-iframe");
+      }
       if (e.target.closest(interactiveSelector)) {
         cursorEl.classList.add("is-hover");
       }
     });
     document.addEventListener("mouseout", (e) => {
+      if (e.target.closest("iframe")) {
+        document.body.classList.remove("over-iframe");
+      }
       if (e.target.closest(interactiveSelector)) {
         cursorEl.classList.remove("is-hover");
       }
@@ -1657,26 +1686,31 @@
       }
     }
 
-    // GSAP + ScrollTrigger reveal section & stagger kartu 80 ms
+    // GSAP + ScrollTrigger reveal section (aman: clearProps opacity & transform agar kartu tidak pernah nyangkut pudar)
     if (prefersReducedMotion || !window.gsap || !window.ScrollTrigger) return;
 
     window.gsap.registerPlugin(window.ScrollTrigger);
 
     window.gsap.utils.toArray(".reveal-up").forEach((el) => {
-      window.gsap.from(el, {
-        y: 32,
-        opacity: 0,
-        duration: 0.72,
-        ease: "power2.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 86%",
-          once: true
+      window.gsap.fromTo(
+        el,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 92%",
+            once: true
+          }
         }
-      });
+      );
     });
 
+    // Animasi stagger kartu per-baris yang aman (tidak pernah menyembunyikan kartu di atas fold)
     const staggerGroups = [
       "#portfolioGrid",
       "#igShowcaseGrid",
@@ -1693,17 +1727,22 @@
       const children = parent.querySelectorAll(".stagger-card");
       if (!children.length) return;
 
-      window.gsap.from(children, {
-        y: 28,
-        opacity: 0,
-        duration: 0.62,
-        stagger: 0.08, // 80 ms antar kartu
-        ease: "power2.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: parent,
-          start: "top 85%",
-          once: true
+      window.ScrollTrigger.batch(children, {
+        start: "top 94%",
+        once: true,
+        onEnter: (batch) => {
+          window.gsap.fromTo(
+            batch,
+            { y: 22, opacity: 0.15 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.08,
+              ease: "power2.out",
+              clearProps: "transform,opacity"
+            }
+          );
         }
       });
     });
