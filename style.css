@@ -1,0 +1,2913 @@
+/* ============================================================================
+   STYLE.CSS — PORTOFOLIO MOCH SHOLEH & MAD STUDIO PRINT
+   Mobile-first, dual-theme (Astronot & Mode Taisho), 60 fps, WCAG AA
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. VARIABEL TEMA (ASTRONOT DEFAULT & MODE TAISHO)
+   ---------------------------------------------------------------------------- */
+:root,
+[data-theme="space"] {
+  --bg-base: #070a14;
+  --bg-surface: rgba(14, 20, 40, 0.78);
+  --bg-surface-solid: #0d1326;
+  --bg-elevated: rgba(20, 29, 58, 0.88);
+  --border-subtle: rgba(148, 163, 184, 0.2);
+  --border-accent: rgba(34, 211, 238, 0.45);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Satu warna aksen utama untuk tema Astronot */
+  --accent: #22d3ee;
+  --accent-strong: #06b6d4;
+  --accent-contrast: #04131c;
+  --accent-glow: rgba(34, 211, 238, 0.32);
+
+  /* Nebula background gradients */
+  --nebula-1: rgba(99, 102, 241, 0.22);
+  --nebula-2: rgba(147, 51, 234, 0.18);
+  --nebula-3: rgba(34, 211, 238, 0.12);
+
+  /* Warna khusus MAD STUDIO PRINT (hanya digunakan di .shop-section) */
+  --shop-yellow: #facc15;
+  --shop-yellow-hover: #fde047;
+  --shop-navy: #0f172a;
+  --shop-navy-deep: #080e1e;
+  --shop-contrast: #0b1120;
+
+  --danger: #f87171;
+  --success: #4ade80;
+
+  --font-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --nav-height: 72px;
+  --section-py: clamp(4.25rem, 8vw, 7rem);
+  --container-px: clamp(1rem, 4vw, 2rem);
+}
+
+/* Tema Kedua: Mode Taisho (hitam arang, hijau tua, merah marun, krem) */
+[data-theme="taisho"] {
+  --bg-base: #141214;
+  --bg-surface: rgba(24, 21, 22, 0.88);
+  --bg-surface-solid: #1b1718;
+  --bg-elevated: rgba(15, 61, 46, 0.45);
+  --border-subtle: rgba(243, 233, 210, 0.2);
+  --border-accent: rgba(243, 233, 210, 0.52);
+
+  --text-primary: #f3e9d2;
+  --text-secondary: #dfd3ba;
+  --text-muted: #b8aa90;
+
+  --accent: #f3e9d2;
+  --accent-strong: #8b1e2d;
+  --accent-contrast: #141214;
+  --accent-glow: rgba(139, 30, 45, 0.42);
+
+  --taisho-green: #0f3d2e;
+  --taisho-maroon: #8b1e2d;
+  --taisho-cream: #f3e9d2;
+  --taisho-charcoal: #141214;
+
+  --nebula-1: rgba(15, 61, 46, 0.36);
+  --nebula-2: rgba(139, 30, 45, 0.28);
+  --nebula-3: rgba(243, 233, 210, 0.08);
+}
+
+/* ----------------------------------------------------------------------------
+   2. RESET & BASE STYLES
+   ---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--bg-base);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  line-height: 1.65;
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 15% 18%, var(--nebula-1), transparent 46%),
+    radial-gradient(circle at 85% 28%, var(--nebula-2), transparent 48%),
+    radial-gradient(circle at 50% 82%, var(--nebula-3), transparent 52%);
+  background-attachment: fixed;
+  overflow-x: clip;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open,
+body.menu-open {
+  overflow: hidden;
+}
+
+img,
+svg,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Fokus keyboard jelas untuk aksesibilitas */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--container-px);
+}
+
+.section {
+  position: relative;
+  z-index: 2;
+  padding-block: var(--section-py);
+  scroll-margin-top: var(--nav-height);
+}
+
+/* ----------------------------------------------------------------------------
+   3. MOTIF MODE TAISHO (ICHIMATSU KOTAK-KOTAK & SEIGAIHA OMBAK)
+   ---------------------------------------------------------------------------- */
+/* Pola Seigaiha (ombak) SVG halus di latar section Mode Taisho */
+[data-theme="taisho"] .section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23f3e9d2' stroke-width='1.2'%3E%3Ccircle cx='40' cy='40' r='36'/%3E%3Ccircle cx='40' cy='40' r='26'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3Ccircle cx='0' cy='40' r='36'/%3E%3Ccircle cx='0' cy='40' r='26'/%3E%3Ccircle cx='0' cy='40' r='16'/%3E%3Ccircle cx='80' cy='40' r='36'/%3E%3Ccircle cx='80' cy='40' r='26'/%3E%3Ccircle cx='80' cy='40' r='16'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 40px;
+}
+
+/* Border motif Ichimatsu (kotak-kotak hitam arang & hijau tua) antar section */
+[data-theme="taisho"] .section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  pointer-events: none;
+  opacity: 0.65;
+  background-image:
+    linear-gradient(45deg, #0f3d2e 25%, transparent 25%),
+    linear-gradient(-45deg, #0f3d2e 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #0f3d2e 75%),
+    linear-gradient(-45deg, transparent 75%, #0f3d2e 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  border-top: 1px solid rgba(139, 30, 45, 0.55);
+}
+
+/* ----------------------------------------------------------------------------
+   4. CANVAS LATAR, TRANSISI TEMA & KURSOR KUSTOM
+   ---------------------------------------------------------------------------- */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Transisi lingkaran 600 ms meluas dari tombol ganti tema */
+.theme-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: circle(0% at var(--tx, 85%) var(--ty, 36px));
+  transition: clip-path 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+.theme-transition.is-active {
+  opacity: 1;
+  clip-path: circle(155% at var(--tx, 85%) var(--ty, 36px));
+}
+
+/* Kursor kustom (dinonaktifkan otomatis pada layar sentuh) */
+.custom-cursor,
+.cursor-trail-canvas {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor {
+    cursor: none;
+  }
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+
+  .cursor-trail-canvas {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9500;
+    pointer-events: none;
+  }
+
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9600;
+    pointer-events: none;
+    transform: translate3d(-100px, -100px, 0);
+    will-change: transform;
+  }
+
+  .cursor-ring {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    background: rgba(34, 211, 238, 0.06);
+    transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  [data-theme="taisho"] .cursor-ring {
+    border-color: #f3e9d2;
+    background: rgba(139, 30, 45, 0.16);
+  }
+
+  .cursor-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .custom-cursor.is-hover .cursor-ring {
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    background: rgba(34, 211, 238, 0.16);
+  }
+
+  [data-theme="taisho"] .custom-cursor.is-hover .cursor-ring {
+    background: rgba(139, 30, 45, 0.28);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   5. LOADING SCREEN (ROKET HITUNG MUNDUR 3, 2, 1 + LEPAS LANDAS)
+   ---------------------------------------------------------------------------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #121a38, #070a14 72%);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.loader.is-launching .loader-rocket {
+  animation: rocketTakeoff 0.55s cubic-bezier(0.55, 0.05, 0.85, 0.15) forwards;
+}
+
+.loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.loader-rocket {
+  animation: rocketRumble 0.14s infinite alternate;
+  will-change: transform;
+}
+
+.rocket-flame {
+  transform-origin: 40px 74px;
+  animation: flameFlicker 0.16s infinite alternate;
+}
+
+.loader-countdown {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 700;
+  color: #22d3ee;
+  text-shadow: 0 0 24px rgba(34, 211, 238, 0.55);
+  line-height: 1;
+}
+
+.loader-label {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  letter-spacing: 0.04em;
+}
+
+.btn-skip {
+  margin-top: 0.5rem;
+  min-width: 88px;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  color: #f1f5f9;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.btn-skip:hover {
+  background: #22d3ee;
+  color: #04131c;
+}
+
+/* ----------------------------------------------------------------------------
+   6. PROGRESS SCROLL: ROKET DI SISI KANAN LAYAR
+   ---------------------------------------------------------------------------- */
+.scroll-progress-track {
+  position: fixed;
+  right: 14px;
+  top: 22vh;
+  bottom: 14vh;
+  width: 3px;
+  z-index: 40;
+  pointer-events: none;
+  display: none;
+}
+
+.scroll-progress-line {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.scroll-progress-fill {
+  width: 100%;
+  height: 0%;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}
+
+.scroll-rocket-btn {
+  position: fixed;
+  right: 10px;
+  bottom: 20px;
+  z-index: 45;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--bg-surface-solid);
+  border: 1.5px solid var(--border-accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scroll-rocket-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.scroll-rocket-btn:hover {
+  box-shadow: 0 0 22px var(--accent-glow);
+}
+
+[data-theme="taisho"] .scroll-rocket-btn {
+  color: #f3e9d2;
+  background: #8b1e2d;
+  border-color: #f3e9d2;
+}
+
+@media (min-width: 768px) {
+  .scroll-progress-track {
+    display: block;
+    right: 22px;
+  }
+  .scroll-rocket-btn {
+    right: 2px;
+    /* Posisi vertikal dikontrol halus oleh script.js naik dari bawah ke atas */
+    bottom: 14vh;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   7. NAVBAR STICKY & MOBILE FULL-SCREEN MENU
+   ---------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: rgba(7, 10, 20, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+[data-theme="taisho"] .site-header {
+  background: rgba(20, 18, 20, 0.86);
+  border-bottom: 2px solid #8b1e2d;
+}
+
+.navbar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+[data-theme="taisho"] .brand-dot {
+  background: #8b1e2d;
+  box-shadow: 0 0 10px #8b1e2d;
+}
+
+.nav-links {
+  display: none;
+  list-style: none;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent);
+  background: rgba(34, 211, 238, 0.12);
+}
+
+[data-theme="taisho"] .nav-link:hover,
+[data-theme="taisho"] .nav-link.active {
+  color: #f3e9d2;
+  background: rgba(139, 30, 45, 0.42);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+@media (min-width: 480px) {
+  .nav-actions {
+    gap: 0.5rem;
+  }
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.icon-btn .icon-sound-on {
+  display: none;
+}
+.icon-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.icon-btn[aria-pressed="true"] .icon-sound-off {
+  display: none;
+}
+.icon-btn[aria-pressed="true"] .icon-sound-on {
+  display: block;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-accent);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+@media (min-width: 480px) {
+  .theme-toggle-btn {
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+  }
+}
+
+.theme-toggle-btn:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+[data-theme="taisho"] .theme-toggle-btn {
+  background: #8b1e2d;
+  border-color: #f3e9d2;
+  color: #f3e9d2;
+}
+[data-theme="taisho"] .theme-toggle-btn:hover {
+  background: #0f3d2e;
+  color: #f3e9d2;
+}
+
+.hamburger-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.hamburger-bar {
+  width: 20px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.hamburger-btn[aria-expanded="true"] .hamburger-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger-btn[aria-expanded="true"] .hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+.hamburger-btn[aria-expanded="true"] .hamburger-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Fullscreen Menu */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 10, 20, 0.96);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-16px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+}
+
+[data-theme="taisho"] .mobile-menu {
+  background: rgba(20, 18, 20, 0.97);
+}
+
+.mobile-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 2rem;
+}
+
+.mobile-nav-link {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  font-weight: 700;
+  padding: 0.65rem 1.75rem;
+  min-height: 52px;
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  color: var(--accent);
+  background: rgba(34, 211, 238, 0.14);
+}
+
+[data-theme="taisho"] .mobile-nav-link:hover,
+[data-theme="taisho"] .mobile-nav-link.active {
+  color: #f3e9d2;
+  background: #8b1e2d;
+}
+
+@media (min-width: 960px) {
+  .nav-links {
+    display: flex;
+  }
+  .hamburger-btn {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   8. KOMPONEN UMUM: HEADER SECTION & TOMBOL MAGNETIK
+   ---------------------------------------------------------------------------- */
+.section-header {
+  max-width: 680px;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+[data-theme="taisho"] .section-kicker {
+  color: #f3e9d2;
+  background: #8b1e2d;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.75rem 1.45rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.96rem;
+  transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 0 8px 28px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  background: #67e8f9;
+  box-shadow: 0 12px 34px rgba(34, 211, 238, 0.45);
+}
+
+[data-theme="taisho"] .btn-primary {
+  background: #8b1e2d;
+  color: #f3e9d2;
+  border: 1.5px solid #f3e9d2;
+  box-shadow: 0 8px 24px rgba(139, 30, 45, 0.4);
+}
+[data-theme="taisho"] .btn-primary:hover {
+  background: #a52436;
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-accent);
+}
+
+.btn-secondary:hover {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: var(--accent);
+}
+
+[data-theme="taisho"] .btn-secondary {
+  background: #0f3d2e;
+  border-color: #f3e9d2;
+  color: #f3e9d2;
+}
+[data-theme="taisho"] .btn-secondary:hover {
+  background: #165641;
+}
+
+/* Dekorasi planet & satelit berputar pelan */
+.orbit-decor {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.55;
+  animation: spinSlow 36s linear infinite;
+}
+
+.orbit-decor-hero {
+  top: 2rem;
+  right: -30px;
+  display: none;
+}
+
+.orbit-decor-left {
+  top: 3rem;
+  left: -24px;
+  display: none;
+  animation-duration: 28s;
+}
+
+.orbit-decor-right {
+  top: 4rem;
+  right: -20px;
+  display: none;
+  animation-duration: 42s;
+}
+
+[data-theme="taisho"] .orbit-decor {
+  opacity: 0.22;
+  filter: sepia(0.8) hue-rotate(-30deg);
+}
+
+@media (min-width: 1024px) {
+  .orbit-decor-hero,
+  .orbit-decor-left,
+  .orbit-decor-right {
+    display: block;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   9. SECTION 1: HOME (HERO + ASTRONOT/TOPENG RUBAH + SHOWREEL)
+   ---------------------------------------------------------------------------- */
+.hero-section {
+  padding-top: clamp(2.25rem, 5vw, 4rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+/* Di mobile: astronot pindah ke ATAS teks dan lebih kecil */
+.hero-mascot-col {
+  order: -1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-text {
+  text-align: center;
+}
+
+.hero-kicker {
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+[data-theme="taisho"] .hero-kicker {
+  color: #f3e9d2;
+}
+
+.hero-title {
+  font-size: clamp(2.45rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  margin-bottom: 0.85rem;
+}
+
+.hero-typing-wrap {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 3vw, 1.75rem);
+  font-weight: 600;
+  min-height: 2.3rem;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+}
+
+.typing-text {
+  color: var(--accent);
+}
+
+[data-theme="taisho"] .typing-text {
+  color: #f3e9d2;
+  text-decoration: underline;
+  text-decoration-color: #8b1e2d;
+  text-underline-offset: 6px;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blinkCursor 0.85s steps(1) infinite;
+}
+
+.hero-tagline {
+  max-width: 560px;
+  margin-inline: auto;
+  color: var(--text-secondary);
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+  margin-bottom: 1.75rem;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.ios-motion-btn {
+  margin-top: 1rem;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--border-accent);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* Maskot: Astronot & Topeng Rubah */
+.mascot-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mascot-btn {
+  position: relative;
+  width: clamp(185px, 46vw, 285px);
+  height: clamp(210px, 52vw, 325px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  animation: floatSlow 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mascot-btn svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Default Space theme tampilkan Astronot; Taisho tampilkan Topeng Rubah */
+.foxmask-svg {
+  display: none;
+}
+[data-theme="taisho"] .astronaut-svg {
+  display: none;
+}
+[data-theme="taisho"] .foxmask-svg {
+  display: block;
+}
+
+.astro-head,
+.fox-head {
+  transform-origin: 140px 95px;
+  transition: transform 0.14s ease-out;
+}
+
+.astro-right-arm {
+  transform-origin: 184px 146px;
+  transition: transform 0.25s ease;
+}
+
+/* Astronot melambai saat "Hubungi Saya" di-hover */
+.mascot-stage.is-waving .astro-right-arm {
+  animation: astroWave 0.48s ease-in-out infinite alternate;
+}
+
+/* Easter egg 10 klik: berputar & muncul pesan */
+.mascot-btn.is-spinning {
+  animation: mascotSpin 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.easter-egg-bubble {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px) scale(0.9);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.easter-egg-bubble.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-10px) scale(1);
+}
+
+[data-theme="taisho"] .easter-egg-bubble {
+  background: #8b1e2d;
+  color: #f3e9d2;
+  border: 1.5px solid #f3e9d2;
+}
+
+.mascot-hint {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+  .hero-mascot-col {
+    order: 0;
+  }
+  .hero-text {
+    text-align: left;
+  }
+  .hero-tagline {
+    margin-inline: 0;
+  }
+  .hero-cta {
+    justify-content: flex-start;
+  }
+}
+
+/* Showreel dalam bingkai jendela pesawat / helm astronot */
+.showreel-wrapper {
+  margin-top: clamp(2.5rem, 6vw, 4.25rem);
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.showreel-frame {
+  background: var(--bg-surface);
+  border: 2px solid var(--border-accent);
+  border-radius: clamp(22px, 4vw, 36px);
+  padding: clamp(0.75rem, 2vw, 1.15rem);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.48),
+    inset 0 0 28px rgba(34, 211, 238, 0.12);
+}
+
+[data-theme="taisho"] .showreel-frame {
+  border-color: #f3e9d2;
+  box-shadow:
+    0 20px 54px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px #8b1e2d;
+}
+
+.showreel-hud-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.5rem 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.hud-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hud-label {
+  flex: 1;
+  font-weight: 600;
+}
+
+.hud-status {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #f87171;
+  letter-spacing: 0.08em;
+}
+
+.showreel-viewport {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(16px, 3vw, 24px);
+  overflow: hidden;
+  background: #040711;
+  border: 1px solid var(--border-subtle);
+}
+
+.showreel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.showreel-placeholder {
+  position: absolute;
+  inset: 0;
+}
+
+.showreel-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.showreel-placeholder-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  text-align: center;
+  background: linear-gradient(to top, rgba(7, 10, 20, 0.88) 12%, transparent 65%);
+}
+
+.showreel-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  margin-bottom: 0.45rem;
+}
+
+.showreel-placeholder-overlay p {
+  font-size: 0.88rem;
+  color: #e2e8f0;
+  max-width: 480px;
+}
+
+.showreel-placeholder-overlay code {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.showreel-mute-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 10, 20, 0.82);
+  border: 1px solid var(--border-accent);
+  color: #f8fafc;
+  font-size: 0.84rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.showreel-mute-btn .mute-icon-on {
+  display: none;
+}
+.showreel-mute-btn[aria-pressed="true"] .mute-icon-off {
+  display: none;
+}
+.showreel-mute-btn[aria-pressed="true"] .mute-icon-on {
+  display: block;
+}
+
+/* ----------------------------------------------------------------------------
+   10. SECTION 2: KARYA (FILTER PILLS, GRID 3/2/1, VIDEO, LIGHTBOX, BEFORE/AFTER)
+   ---------------------------------------------------------------------------- */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filter-pill {
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filter-pill.is-active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+[data-theme="taisho"] .filter-pill.is-active {
+  background: #8b1e2d;
+  color: #f3e9d2;
+  border-color: #f3e9d2;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+@media (min-width: 680px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s ease;
+  transform-style: preserve-3d;
+}
+
+.work-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+}
+
+/* Efek tap mobile (membesar sebentar) */
+@media (hover: none) {
+  .work-card:active,
+  .work-card.is-tapped,
+  .flip-card.is-tapped {
+    transform: scale(1.03);
+  }
+}
+
+.work-media-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0b1022;
+  text-align: left;
+}
+
+.work-media-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.work-card:hover .work-media-btn img {
+  transform: scale(1.05);
+}
+
+.work-play-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 10, 20, 0.32);
+  transition: background 0.25s ease;
+}
+
+.work-play-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 0 0 28px var(--accent-glow);
+  transition: transform 0.25s ease;
+}
+
+[data-theme="taisho"] .work-play-circle {
+  background: #8b1e2d;
+  color: #f3e9d2;
+  border: 2px solid #f3e9d2;
+}
+
+.work-card:hover .work-play-circle {
+  transform: scale(1.1);
+}
+
+.work-zoom-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 10, 20, 0.8);
+  color: #f8fafc;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.work-body {
+  padding: 1.15rem 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.work-category {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+[data-theme="taisho"] .work-category {
+  color: #f3e9d2;
+}
+
+.work-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.work-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.tool-chip {
+  font-size: 0.76rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Komponen Before / After Slider untuk Foto Editing */
+.ba-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0b1022;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.ba-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ba-after-wrap {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+}
+
+.ba-label {
+  position: absolute;
+  top: 10px;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 10, 20, 0.8);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 700;
+  z-index: 3;
+  pointer-events: none;
+}
+.ba-label-before {
+  left: 10px;
+}
+.ba-label-after {
+  right: 10px;
+}
+
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--accent);
+  z-index: 4;
+  pointer-events: none;
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 6;
+}
+
+/* ----------------------------------------------------------------------------
+   11. SECTION 3: EVENT (TIMELINE VERTIKAL "JALUR MISI" DENGAN PLANET)
+   ---------------------------------------------------------------------------- */
+.mission-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-left: 2.25rem;
+}
+
+.mission-timeline::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), rgba(148, 163, 184, 0.25));
+}
+
+[data-theme="taisho"] .mission-timeline::before {
+  background: linear-gradient(to bottom, #8b1e2d, #0f3d2e);
+}
+
+.mission-item {
+  position: relative;
+}
+
+.mission-planet {
+  position: absolute;
+  left: -2.25rem;
+  top: 1.25rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--planet-color, #22d3ee);
+  box-shadow: 0 0 0 5px var(--bg-base), 0 0 18px var(--planet-color, #22d3ee);
+}
+
+.mission-planet::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.45);
+  animation: spinSlow 16s linear infinite;
+}
+
+[data-theme="taisho"] .mission-planet {
+  background: #8b1e2d;
+  box-shadow: 0 0 0 5px #141214, 0 0 0 7px #f3e9d2;
+}
+
+.mission-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  transition: border-color 0.25s ease;
+}
+
+.mission-card:hover {
+  border-color: var(--border-accent);
+}
+
+.mission-thumb {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #0b1022;
+}
+
+.mission-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mission-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.mission-year {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--accent);
+}
+
+[data-theme="taisho"] .mission-year {
+  background: #0f3d2e;
+  color: #f3e9d2;
+}
+
+.mission-role {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.mission-name {
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  margin-bottom: 0.5rem;
+}
+
+.mission-task {
+  color: var(--text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .mission-timeline {
+    padding-left: 3.25rem;
+  }
+  .mission-timeline::before {
+    left: 16px;
+  }
+  .mission-planet {
+    left: -3.25rem;
+    width: 34px;
+    height: 34px;
+  }
+  .mission-card {
+    grid-template-columns: 300px 1fr;
+    align-items: center;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   12. SECTION 4: TOKO — MAD STUDIO PRINT (AKSEN KUNING #facc15 KHUSUS DI SINI)
+   ---------------------------------------------------------------------------- */
+.shop-section {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.55) 0%,
+    rgba(15, 23, 42, 0.88) 50%,
+    rgba(15, 23, 42, 0.55) 100%
+  );
+  border-top: 1px solid rgba(250, 204, 21, 0.26);
+  border-bottom: 1px solid rgba(250, 204, 21, 0.26);
+}
+
+[data-theme="taisho"] .shop-section {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 20, 0.88) 0%,
+    rgba(15, 32, 34, 0.92) 50%,
+    rgba(20, 18, 20, 0.88) 100%
+  );
+}
+
+.shop-hero {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.shop-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 204, 21, 0.16);
+  color: var(--shop-yellow);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  margin-bottom: 1.2rem;
+}
+
+/* Logo MAD STUDIO PRINT: 3 baris bertumpuk, outline navy + bayangan 3D */
+.mad-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.92;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 8.5vw, 5.2rem);
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+  user-select: none;
+}
+
+.mad-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-text-stroke: 2px var(--shop-navy);
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 0 var(--shop-navy),
+    0 4px 0 var(--shop-navy),
+    0 6px 0 var(--shop-navy-deep),
+    0 12px 24px rgba(0, 0, 0, 0.55);
+}
+
+.mad-white {
+  color: #ffffff;
+}
+
+.mad-yellow {
+  color: var(--shop-yellow);
+}
+
+.lens-o {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.84em;
+  height: 0.84em;
+  margin-left: 0.02em;
+  filter: drop-shadow(0 5px 0 var(--shop-navy-deep));
+  animation: spinSlow 14s linear infinite;
+}
+
+.shop-tagline {
+  max-width: 580px;
+  margin: 0 auto 1.5rem;
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  color: #e2e8f0;
+}
+
+/* Ulasan Google: 5,0 dari 13 ulasan dengan 5 bintang menyala bergantian */
+.google-review-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1.5px solid rgba(250, 204, 21, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.review-stars {
+  display: flex;
+  gap: 0.35rem;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.review-star {
+  color: rgba(250, 204, 21, 0.42);
+  animation: starGlowWave 2.4s ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+}
+
+.review-summary {
+  font-size: 0.98rem;
+  color: #f8fafc;
+}
+
+.review-summary strong {
+  color: var(--shop-yellow);
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+}
+
+.shop-subblock {
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.shop-subtitle {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  margin-bottom: 0.4rem;
+}
+
+.shop-hint {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+}
+
+/* 8 Flip Card Layanan */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+
+@media (min-width: 540px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.flip-card {
+  perspective: 1000px;
+  min-height: 196px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 196px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.flip-front {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1.5px solid rgba(250, 204, 21, 0.28);
+}
+
+.flip-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(250, 204, 21, 0.14);
+  color: var(--shop-yellow);
+}
+
+.flip-front h4 {
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.flip-front-tip {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: var(--shop-yellow);
+  color: var(--shop-contrast);
+  border: 1.5px solid #fef08a;
+}
+
+.flip-back h4 {
+  color: var(--shop-contrast);
+  font-size: 1rem;
+}
+
+.flip-back p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+/* Info Toko & Google Maps */
+.shop-info-maps {
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .shop-info-maps {
+    grid-template-columns: 1fr 1.25fr;
+    align-items: stretch;
+  }
+}
+
+.shop-info-card {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1.5px solid rgba(250, 204, 21, 0.35);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.shop-info-card h3 {
+  font-size: 1.45rem;
+  color: var(--shop-yellow);
+}
+
+.shop-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.status-pill.is-open {
+  background: rgba(74, 222, 128, 0.16);
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.5);
+}
+
+.status-pill.is-closed {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+}
+
+.shop-hours-text {
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.shop-info-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--shop-yellow);
+  margin-bottom: 0.3rem;
+}
+
+.shop-address-block p {
+  color: #e2e8f0;
+}
+
+.shop-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.btn-shop-primary {
+  background: var(--shop-yellow);
+  color: var(--shop-contrast);
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(250, 204, 21, 0.3);
+}
+.btn-shop-primary:hover {
+  background: var(--shop-yellow-hover);
+}
+
+.btn-shop-instagram {
+  background: #ffffff;
+  color: var(--shop-navy);
+  font-weight: 700;
+  font-size: 1.02rem;
+  min-height: 52px;
+  border: 2px solid var(--shop-yellow);
+}
+.btn-shop-instagram:hover {
+  background: #fef9c3;
+}
+
+.btn-shop-outline {
+  background: transparent;
+  color: #f8fafc;
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+}
+.btn-shop-outline:hover {
+  background: rgba(250, 204, 21, 0.14);
+}
+
+.shop-map-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid rgba(250, 204, 21, 0.35);
+  background: #0b1120;
+}
+
+/* Responsif Google Maps: 350px mobile, 450px desktop */
+.shop-map-iframe {
+  width: 100%;
+  height: 350px;
+  border: 0;
+}
+
+@media (min-width: 1024px) {
+  .shop-map-iframe {
+    height: 450px;
+  }
+}
+
+/* Galeri Hasil Toko */
+.shop-gallery-grid {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .shop-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+}
+
+.gallery-item-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1.5px solid rgba(250, 204, 21, 0.25);
+  background: #0b1120;
+  text-align: left;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.gallery-item-btn:hover {
+  border-color: var(--shop-yellow);
+  transform: translateY(-3px);
+}
+
+.gallery-item-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item-btn:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-item-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.65rem 0.75rem;
+  background: linear-gradient(to top, rgba(8, 14, 30, 0.92), transparent);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------------------------
+   13. SECTION 5: TENTANG (HELM ASTRONOT, TOOLS MELAYANG, STATS, TIMELINE)
+   ---------------------------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.25rem);
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .about-grid {
+    grid-template-columns: 320px 1fr;
+  }
+}
+
+/* Bingkai Helm Astronot untuk Foto Profil */
+.about-helmet-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.helmet-frame {
+  position: relative;
+  width: clamp(230px, 60vw, 290px);
+  padding: 18px 18px 34px;
+  border-radius: 48% 48% 36% 36% / 44% 44% 32% 32%;
+  background: linear-gradient(155deg, #f8fafc 0%, #cbd5e1 65%, #94a3b8 100%);
+  border: 3px solid #334155;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45), 0 0 32px var(--accent-glow);
+}
+
+[data-theme="taisho"] .helmet-frame {
+  background: linear-gradient(155deg, #f3e9d2 0%, #d4c4a2 100%);
+  border-color: #8b1e2d;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), 0 0 0 4px #0f3d2e;
+}
+
+.helmet-ear {
+  position: absolute;
+  top: 42%;
+  width: 16px;
+  height: 54px;
+  border-radius: 8px;
+  background: #1e293b;
+  border: 2px solid var(--accent);
+}
+.helmet-ear-left {
+  left: -12px;
+}
+.helmet-ear-right {
+  right: -12px;
+}
+
+.helmet-visor {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 46% 46% 36% 36%;
+  overflow: hidden;
+  border: 4px solid #0f172a;
+  box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.45);
+  background: #0f172a;
+}
+
+.helmet-visor img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.helmet-glare {
+  position: absolute;
+  top: 10%;
+  left: 12%;
+  width: 46%;
+  height: 20%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), transparent);
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+
+.helmet-chin {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chin-light {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.chin-bar {
+  width: 48px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: #1e293b;
+}
+
+.about-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+}
+
+.tools-heading {
+  font-size: 1.12rem;
+  margin-bottom: 0.9rem;
+}
+
+.tools-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.tool-float-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  animation: floatBadge 3.8s ease-in-out infinite;
+  animation-delay: var(--badge-delay, 0s);
+}
+
+.tool-float-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+[data-theme="taisho"] .tool-float-badge {
+  background: #0f3d2e;
+  border-color: #f3e9d2;
+}
+[data-theme="taisho"] .tool-float-badge::before {
+  background: #8b1e2d;
+}
+
+/* Statistik Count-Up */
+.stats-grid {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+
+[data-theme="taisho"] .stat-number {
+  color: #f3e9d2;
+}
+
+.stat-label {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* Timeline Pengalaman */
+.experience-block {
+  margin-top: clamp(2.75rem, 5vw, 4rem);
+}
+
+.experience-heading {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  margin-bottom: 1.5rem;
+}
+
+.experience-timeline {
+  list-style: none;
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.75rem;
+}
+
+.experience-timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border-accent);
+}
+
+.exp-item {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.exp-item::before {
+  content: "";
+  position: absolute;
+  left: -1.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg-base);
+}
+
+[data-theme="taisho"] .exp-item::before {
+  background: #8b1e2d;
+  box-shadow: 0 0 0 4px #141214, 0 0 0 6px #f3e9d2;
+}
+
+.exp-main h4 {
+  font-size: 1.05rem;
+  margin-bottom: 0.15rem;
+}
+
+.exp-main p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.exp-year {
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: rgba(34, 211, 238, 0.12);
+}
+
+[data-theme="taisho"] .exp-year {
+  background: #0f3d2e;
+  color: #f3e9d2;
+}
+
+/* ----------------------------------------------------------------------------
+   14. SECTION 6: KONTAK & FOOTER
+   ---------------------------------------------------------------------------- */
+.contact-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .contact-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.contact-big-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+  min-height: 76px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  transition: border-color 0.25s ease, transform 0.22s ease, box-shadow 0.25s ease;
+}
+
+.contact-big-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--accent);
+}
+
+[data-theme="taisho"] .contact-icon {
+  background: #8b1e2d;
+  color: #f3e9d2;
+}
+
+.contact-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-meta strong {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+}
+
+.contact-meta small {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-form-layout {
+  max-width: 720px;
+}
+
+.contact-form {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 2.2rem);
+}
+
+.contact-form h3 {
+  font-size: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-subtle);
+  background: rgba(7, 10, 20, 0.65);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="taisho"] .form-group input,
+[data-theme="taisho"] .form-group textarea {
+  background: rgba(20, 18, 20, 0.82);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  outline: none;
+}
+
+.field-error {
+  font-size: 0.82rem;
+  color: var(--danger);
+  min-height: 1.1em;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.form-success {
+  margin-top: 1.25rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: rgba(74, 222, 128, 0.14);
+  border: 1.5px solid rgba(74, 222, 128, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.form-success[hidden] {
+  display: none;
+}
+
+.success-rocket-anim {
+  font-size: 2rem;
+  animation: rocketSuccessFly 1.3s ease-out forwards;
+}
+
+/* Footer */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 1.75rem;
+  background: rgba(7, 10, 20, 0.78);
+}
+
+[data-theme="taisho"] .site-footer {
+  background: #141214;
+  border-top: 2px solid #8b1e2d;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-link,
+.footer-top-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover,
+.footer-top-btn:hover {
+  color: var(--accent);
+}
+
+/* ----------------------------------------------------------------------------
+   15. MODAL VIDEO & LIGHTBOX GAMBAR
+   ---------------------------------------------------------------------------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 7, 16, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 900px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-solid);
+  border: 1.5px solid var(--border-accent);
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-title {
+  font-size: 1.1rem;
+}
+
+.modal-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--text-primary);
+  background: rgba(148, 163, 184, 0.14);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.modal-close:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.modal-video-body {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+
+.modal-video-body iframe,
+.modal-video-body video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-empty-state {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  gap: 0.75rem;
+  color: #cbd5e1;
+  background: radial-gradient(circle at center, #131c38, #070a14);
+}
+
+.video-empty-state code {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  color: #22d3ee;
+}
+
+.modal-caption {
+  padding: 0.9rem 1.25rem 1.15rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* Lightbox */
+.modal-lightbox-dialog {
+  position: relative;
+  max-width: 960px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 639px) {
+  .lightbox-nav {
+    position: absolute;
+    top: 44%;
+    transform: translateY(-50%);
+    z-index: 4;
+    background: rgba(7, 10, 20, 0.82);
+  }
+  .lightbox-prev {
+    left: 10px;
+  }
+  .lightbox-next {
+    right: 10px;
+  }
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+}
+
+.lightbox-figure {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lightbox-figure img {
+  max-height: 72vh;
+  width: auto;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
+}
+
+.lightbox-caption span {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.lightbox-caption small {
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.lightbox-nav {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  background: rgba(148, 163, 184, 0.18);
+  color: var(--text-primary);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lightbox-nav:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* ----------------------------------------------------------------------------
+   16. KEYFRAMES & PREFERS-REDUCED-MOTION
+   ---------------------------------------------------------------------------- */
+@keyframes rocketRumble {
+  from {
+    transform: translate(-1.5px, 0);
+  }
+  to {
+    transform: translate(1.5px, -2px);
+  }
+}
+
+@keyframes rocketTakeoff {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes flameFlicker {
+  from {
+    transform: scaleY(0.9);
+  }
+  to {
+    transform: scaleY(1.16);
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes floatBadge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes astroWave {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes mascotSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(200deg) scale(1.12);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes starGlowWave {
+  0%,
+  100% {
+    color: rgba(250, 204, 21, 0.42);
+    text-shadow: none;
+    transform: scale(1);
+  }
+  40% {
+    color: #facc15;
+    text-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
+    transform: scale(1.18);
+  }
+}
+
+@keyframes rocketSuccessFly {
+  0% {
+    transform: translate(0, 12px) scale(0.8) rotate(-15deg);
+    opacity: 0;
+  }
+  35% {
+    transform: translate(6px, -6px) scale(1.15) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Matikan animasi besar bila prefers-reduced-motion aktif */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .custom-cursor,
+  .cursor-trail-canvas {
+    display: none !important;
+  }
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: auto !important;
+  }
+}
