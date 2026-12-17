@@ -57,7 +57,7 @@ window.SITE_DATA = {
     stats: [
       { value: 10, suffix: "", label: "Tools Kreatif & AI" },
       { value: 3, suffix: "", label: "Event Besar 2026" },
-      { value: 8, suffix: "", label: "Layanan MAD STUDIO PRINT" },
+      { value: 9, suffix: "", label: "Layanan MAD STUDIO PRINT" },
       { value: 2025, suffix: "", label: "Lulus S1 Visual Effects" }
     ],
 
@@ -864,7 +864,7 @@ window.SITE_DATA = {
     whatsappNumber: "6287862794753",
     whatsappMessage: "Halo MAD STUDIO PRINT, saya mau tanya layanan ...",
 
-    // 8 layanan toko (flip card dengan keterangan jujur & informatif)
+    // 9 layanan toko (flip card dengan keterangan jujur & informatif)
     services: [
       {
         title: "Print dan Fotocopy",
@@ -895,6 +895,12 @@ window.SITE_DATA = {
         icon: "video",
         description:
           "Layanan videografi sekaligus editing untuk berbagai acara menggunakan kamera mirrorless Sony a6400 dan iPhone 12."
+      },
+      {
+        title: "Take Video UKIN PPG Guru",
+        icon: "video",
+        description:
+          "Layanan pengambilan video praktik pembelajaran untuk ujian UKIN PPG guru langsung ke sekolah/kelas, lengkap dengan proses editing rapi sesuai ketentuan hingga siap unggah."
       },
       {
         title: "Foto Produk",
