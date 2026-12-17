@@ -161,7 +161,7 @@
         showreelMuteBtn.setAttribute("aria-pressed", String(isUnmuted));
         showreelMuteBtn.setAttribute(
           "aria-label",
-          isUnmuted ? "Matikan suara showreel" : "Nyalakan suara showreel"
+          isUnmuted ? "Mute showreel" : "Unmute showreel"
         );
         if (showreelMuteLabel) {
           showreelMuteLabel.textContent = isUnmuted ? "Mute" : "Unmute";
@@ -202,18 +202,18 @@
     });
   }
 
-  function renderPortfolioGrid(activeCategory = "Semua", animateFilter = false) {
+  function renderPortfolioGrid(activeCategory = "All", animateFilter = false) {
     const grid = document.getElementById("portfolioGrid");
     if (!grid) return;
 
     const items =
-      activeCategory === "Semua"
+      activeCategory === "All"
         ? DATA.portfolio
         : DATA.portfolio.filter((item) => item.category === activeCategory);
 
     if (!items.length) {
       grid.innerHTML =
-        '<p class="section-subtitle">Belum ada karya pada kategori ini. Tambahkan di <code>data.js</code>.</p>';
+        '<p class="section-subtitle">No works in this category yet. Add entries in <code>data.js</code>.</p>';
       return;
     }
 
@@ -230,7 +230,7 @@
                 <img
                   class="ba-img"
                   src="${escapeHtml(item.beforeImage)}"
-                  alt="${escapeHtml(item.alt)} — Sebelum"
+                  alt="${escapeHtml(item.alt)} — Before"
                   width="${item.width}"
                   height="${item.height}"
                   loading="lazy"
@@ -239,7 +239,7 @@
                   <img
                     class="ba-img"
                     src="${escapeHtml(item.afterImage)}"
-                    alt="${escapeHtml(item.alt)} — Sesudah"
+                    alt="${escapeHtml(item.alt)} — After"
                     width="${item.width}"
                     height="${item.height}"
                     loading="lazy"
@@ -254,7 +254,7 @@
                   min="0"
                   max="100"
                   value="50"
-                  aria-label="Geser pembanding sebelum dan sesudah untuk ${escapeHtml(item.title)}"
+                  aria-label="Drag before and after comparison slider for ${escapeHtml(item.title)}"
                 />
               </div>
               <div class="work-body">
@@ -302,7 +302,7 @@
                 type="button"
                 class="work-media-btn"
                 data-open-video="${escapeHtml(item.id)}"
-                aria-label="Putar video ${escapeHtml(item.title)}"
+                aria-label="Play video ${escapeHtml(item.title)}"
               >
                 ${mediaInner}
                 <span class="work-play-badge" aria-hidden="true">
@@ -330,7 +330,7 @@
               class="work-media-btn"
               data-open-lightbox="portfolio"
               data-lightbox-id="${escapeHtml(item.id)}"
-              aria-label="Perbesar gambar ${escapeHtml(item.title)}"
+              aria-label="View full image ${escapeHtml(item.title)}"
             >
               <img
                 src="${escapeHtml(item.thumbnail)}"
@@ -339,7 +339,7 @@
                 height="${item.height}"
                 loading="lazy"
               />
-              <span class="work-zoom-hint" aria-hidden="true">Lihat penuh</span>
+              <span class="work-zoom-hint" aria-hidden="true">View full</span>
             </button>
             <div class="work-body">
               <span class="work-category">${escapeHtml(item.category)}</span>
@@ -415,9 +415,9 @@
               target="_blank"
               rel="noopener"
               class="ig-embed-ext"
-              aria-label="Buka ${escapeHtml(item.label)} di Instagram"
+              aria-label="Open ${escapeHtml(item.label)} on Instagram"
             >
-              Buka di Instagram ↗
+              Open on Instagram ↗
             </a>
           </div>
           <div class="ig-embed-frame-wrap">
@@ -464,7 +464,7 @@
           <div class="brand-social-links">
             ${
               acc.instagramUrl
-                ? `<a href="${escapeHtml(acc.instagramUrl)}" target="_blank" rel="noopener" class="brand-social-btn" aria-label="Buka Instagram ${escapeHtml(acc.instagramHandle)}">
+                ? `<a href="${escapeHtml(acc.instagramUrl)}" target="_blank" rel="noopener" class="brand-social-btn" aria-label="Open Instagram ${escapeHtml(acc.instagramHandle)}">
                     ${igIcon}
                     <span>${escapeHtml(acc.instagramHandle)}</span>
                     <span class="brand-social-badge">IG</span>
@@ -473,7 +473,7 @@
             }
             ${
               acc.tiktokUrl
-                ? `<a href="${escapeHtml(acc.tiktokUrl)}" target="_blank" rel="noopener" class="brand-social-btn" aria-label="Buka TikTok ${escapeHtml(acc.tiktokHandle)}">
+                ? `<a href="${escapeHtml(acc.tiktokUrl)}" target="_blank" rel="noopener" class="brand-social-btn" aria-label="Open TikTok ${escapeHtml(acc.tiktokHandle)}">
                     ${tiktokIcon}
                     <span>${escapeHtml(acc.tiktokHandle)}</span>
                     <span class="brand-social-badge">TikTok</span>
@@ -525,7 +525,7 @@
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                         <polygon points="8 5 19 12 8 19 8 5"></polygon>
                       </svg>
-                      <span>Tonton Hasil</span>
+                      <span>Watch Result</span>
                     </a>`
                   : `<button
                       type="button"
@@ -535,7 +535,7 @@
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                         <polygon points="8 5 19 12 8 19 8 5"></polygon>
                       </svg>
-                      <span>Tonton Hasil</span>
+                      <span>Watch Result</span>
                     </button>`
               }
             </div>
@@ -574,14 +574,14 @@
     }
     if (labelEl) labelEl.textContent = ` ${s.reviews.label}`;
     if (addressEl) addressEl.textContent = s.address;
-    if (hoursEl) hoursEl.textContent = `Jam buka: ${s.hours.openLabel} – ${s.hours.closeLabel} WIB`;
+    if (hoursEl) hoursEl.textContent = `Open hours: ${s.hours.openLabel} – ${s.hours.closeLabel} WIB`;
 
-    // Hitung status Buka/Tutup otomatis dari jam perangkat pengunjung
+    // Calculate live Open/Closed status based on visitor device clock
     if (statusEl) {
       const now = new Date();
       const currentHour = now.getHours() + now.getMinutes() / 60;
       const isOpen = currentHour >= s.hours.openHour && currentHour < s.hours.closeHour;
-      statusEl.textContent = isOpen ? "● Buka Sekarang" : "● Tutup";
+      statusEl.textContent = isOpen ? "● Open Now" : "● Closed";
       statusEl.classList.toggle("is-open", isOpen);
       statusEl.classList.toggle("is-closed", !isOpen);
     }
@@ -604,20 +604,20 @@
             tabindex="0"
             role="button"
             aria-pressed="false"
-            aria-label="Layanan ${escapeHtml(svc.title)} — ketuk untuk melihat keterangan"
+            aria-label="Service ${escapeHtml(svc.title)} — tap to view details"
           >
             <div class="flip-card-inner">
               <div class="flip-face flip-front">
                 <div class="flip-icon" aria-hidden="true">${SERVICE_ICONS[svc.icon] || SERVICE_ICONS.photo}</div>
                 <h4>${escapeHtml(svc.title)}</h4>
-                <span class="flip-front-tip">Lihat detail ↻</span>
+                <span class="flip-front-tip">View details ↻</span>
               </div>
               <div class="flip-face flip-back">
                 <h4>${escapeHtml(svc.title)}</h4>
                 <p>${escapeHtml(svc.description)}</p>
                 ${
                   svc.linkUrl
-                    ? `<a href="${escapeHtml(svc.linkUrl)}" target="_blank" rel="noopener" class="flip-back-link" data-flip-link>${escapeHtml(svc.linkLabel || "Lihat Contoh ↗")}</a>`
+                    ? `<a href="${escapeHtml(svc.linkUrl)}" target="_blank" rel="noopener" class="flip-back-link" data-flip-link>${escapeHtml(svc.linkLabel || "View Sample ↗")}</a>`
                     : ""
                 }
               </div>
@@ -670,7 +670,7 @@
               class="ukin-photo-btn stagger-card"
               data-open-lightbox="ukin"
               data-lightbox-id="${escapeHtml(img.id)}"
-              aria-label="Perbesar ${escapeHtml(img.title)}"
+              aria-label="Enlarge ${escapeHtml(img.title)}"
             >
               <img
                 src="${escapeHtml(img.thumbnail)}"
@@ -704,7 +704,7 @@
               class="gallery-item-btn stagger-card"
               data-open-lightbox="shop"
               data-lightbox-id="${escapeHtml(img.id)}"
-              aria-label="Perbesar ${escapeHtml(img.title)}"
+              aria-label="Enlarge ${escapeHtml(img.title)}"
             >
               <img
                 src="${escapeHtml(img.thumbnail)}"
@@ -885,9 +885,9 @@
       btn.setAttribute("aria-pressed", String(soundEnabled));
       btn.setAttribute(
         "aria-label",
-        soundEnabled ? "Matikan suara efek ganti tema" : "Aktifkan suara efek ganti tema"
+        soundEnabled ? "Disable theme switch sound effect" : "Enable theme switch sound effect"
       );
-      btn.title = soundEnabled ? "Suara efek tema: Aktif" : "Suara efek tema: Mati";
+      btn.title = soundEnabled ? "Theme sound effect: On" : "Theme sound effect: Off";
       if (soundEnabled) playWhooshSound();
     });
   }
@@ -908,10 +908,10 @@
       toggleBtn.setAttribute("aria-pressed", String(isTaisho));
       toggleBtn.setAttribute(
         "aria-label",
-        isTaisho ? "Kembali ke Mode Astronot" : "Ganti ke Mode Taisho"
+        isTaisho ? "Switch back to Space Mode" : "Switch to Taisho Mode"
       );
       if (toggleText) {
-        toggleText.textContent = isTaisho ? "Mode Astronot" : "Mode Taisho";
+        toggleText.textContent = isTaisho ? "Space Mode" : "Taisho Mode";
       }
     }
 
@@ -1557,7 +1557,7 @@
     function setMobileMenu(open) {
       if (!hamburgerBtn || !mobileMenu) return;
       hamburgerBtn.setAttribute("aria-expanded", String(open));
-      hamburgerBtn.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+      hamburgerBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
       mobileMenu.classList.toggle("is-open", open);
       mobileMenu.setAttribute("aria-hidden", String(!open));
       document.body.classList.toggle("menu-open", open);
@@ -1713,7 +1713,7 @@
 
         if (prefersReducedMotion) {
           el.textContent =
-            decimals > 0 ? target.toFixed(decimals).replace(".", ",") + suffix : `${target}${suffix}`;
+            decimals > 0 ? target.toFixed(decimals) + suffix : `${target}${suffix}`;
           return;
         }
 
@@ -1725,7 +1725,7 @@
           const current = target * eased;
           el.textContent =
             decimals > 0
-              ? current.toFixed(decimals).replace(".", ",") + suffix
+              ? current.toFixed(decimals) + suffix
               : `${Math.round(current)}${suffix}`;
           if (progress < 1) requestAnimationFrame(frame);
         }
@@ -1836,8 +1836,8 @@
       if (!parsed) {
         bodyEl.innerHTML = `
           <div class="video-empty-state">
-            <strong>Tautan video belum diisi</strong>
-            <p>Buka file <code>data.js</code> lalu isi properti <code>videoSrc</code> dengan link YouTube, Google Drive, atau path file <code>.mp4</code> lokal Anda.</p>
+            <strong>Video link not configured yet</strong>
+            <p>Open <code>data.js</code> and set <code>videoSrc</code> to a YouTube, Google Drive, or local <code>.mp4</code> path.</p>
           </div>
         `;
       } else if (parsed.kind === "mp4") {
@@ -1850,7 +1850,7 @@
       } else {
         const iframe = document.createElement("iframe");
         iframe.src = parsed.url;
-        iframe.title = title || "Pemutar video";
+        iframe.title = title || "Video player";
         iframe.allow =
           "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
         iframe.allowFullscreen = true;
@@ -2051,17 +2051,17 @@
       let valid = true;
 
       if (name.length < 2) {
-        if (errName) errName.textContent = "Mohon masukkan nama Anda (minimal 2 karakter).";
+        if (errName) errName.textContent = "Please enter your name (at least 2 characters).";
         valid = false;
       }
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        if (errEmail) errEmail.textContent = "Mohon masukkan alamat email yang valid.";
+        if (errEmail) errEmail.textContent = "Please enter a valid email address.";
         valid = false;
       }
 
       if (message.length < 10) {
-        if (errMsg) errMsg.textContent = "Mohon tuliskan pesan minimal 10 karakter.";
+        if (errMsg) errMsg.textContent = "Please write a message of at least 10 characters.";
         valid = false;
       }
 
@@ -2077,25 +2077,23 @@
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({ name, email, message })
           });
-          if (!res.ok) throw new Error("Gagal mengirim via Formspree");
+          if (!res.ok) throw new Error("Formspree request failed");
           form.reset();
-          showSuccess("Pesan Anda berhasil terkirim ke inbox Moch Sholeh!");
+          showSuccess("Your message has been sent straight to Moch Sholeh's inbox!");
         } catch (_) {
-          // Fallback ke mailto bila Formspree gagal
-          const subject = encodeURIComponent(`Pesan Portofolio dari ${name}`);
-          const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\n${message}`);
+          const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+          const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
           window.location.href = `mailto:${DATA.profile.email}?subject=${subject}&body=${body}`;
-          showSuccess("Aplikasi email dibuka untuk mengirim pesan Anda.");
+          showSuccess("Your email client has been opened to send your message.");
         } finally {
           if (submitBtn) submitBtn.disabled = false;
         }
       } else {
-        // Mode mailto langsung bila endpoint Formspree belum diisi
-        const subject = encodeURIComponent(`Pesan Portofolio dari ${name}`);
-        const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\n${message}`);
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
         window.location.href = `mailto:${DATA.profile.email}?subject=${subject}&body=${body}`;
         form.reset();
-        showSuccess("Aplikasi email Anda dibuka. Silakan tekan kirim untuk menyelesaikan.");
+        showSuccess("Your email app is open — just hit Send to finish!");
       }
     });
   }
@@ -2106,7 +2104,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     hydrateProfileAndHero();
     renderPortfolioFilters();
-    renderPortfolioGrid("Semua", false);
+    renderPortfolioGrid("All", false);
     renderInstagramShowcase();
     renderManagedAccounts();
     renderEvents();

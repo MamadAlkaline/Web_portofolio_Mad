@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="space">
+<html lang="en" data-theme="space">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moch Sholeh — Video Editor, Content Creator, Graphic Designer &amp; MAD STUDIO PRINT</title>
   <meta
     name="description"
-    content="Portofolio personal Moch Sholeh — Video Editor, Content Creator, Graphic Designer lulusan S1 Visual Effects AMIKOM Yogyakarta, dan pemilik MAD STUDIO PRINT di Nganjuk, Jawa Timur."
+    content="Personal portfolio of Moch Sholeh — Video Editor, Content Creator, and Graphic Designer (B.Sc. in Information Technology, Visual Effects) from Indonesia, and founder of MAD STUDIO PRINT."
   />
   <meta name="author" content="Moch Sholeh" />
   <meta name="theme-color" content="#070a14" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="id_ID" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Moch Sholeh — Video Editor, Graphic Designer &amp; MAD STUDIO PRINT" />
   <meta
     property="og:description"
-    content="Portofolio karya video editing, motion graphics, desain grafis, pengalaman event, dan layanan studio foto serta percetakan MAD STUDIO PRINT Nganjuk."
+    content="Portfolio showcasing video editing, motion graphics, graphic design, photo manipulation, live event coverage, and MAD STUDIO PRINT photo & print studio."
   />
   <meta property="og:image" content="assets/showreel-poster.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Inline SVG Favicon (tanpa request jaringan tambahan) -->
+  <!-- Inline SVG Favicon -->
   <link
     rel="icon"
     type="image/svg+xml"
@@ -37,56 +37,50 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="style.css?v=20261217v7" />
+  <link rel="stylesheet" href="style.css?v=20261217v8" />
 </head>
 <body>
-  <!-- Tautan aksesibilitas keyboard -->
-  <a href="#home" class="skip-link">Langsung ke konten utama</a>
+  <!-- Keyboard accessibility skip link -->
+  <a href="#home" class="skip-link">Skip to main content</a>
 
   <!-- ========================================================================
-       LOADING SCREEN (Roket hitung mundur 3, 2, 1, maks 2 detik + Skip)
+       LOADING SCREEN (Rocket countdown 3, 2, 1, max 2 seconds + Skip)
        ======================================================================== -->
-  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Memuat halaman portofolio">
+  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading portfolio page">
     <div class="loader-inner">
       <div class="loader-rocket" id="loaderRocket" aria-hidden="true">
         <svg viewBox="0 0 80 120" width="76" height="114" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Badan roket -->
           <path d="M40 8C53 22 58 44 58 66H22C22 44 27 22 40 8Z" fill="#f8fafc" stroke="#22d3ee" stroke-width="2.5"/>
-          <!-- Ujung hidung -->
           <path d="M40 8C46 15 50 23 53 32H27C30 23 34 15 40 8Z" fill="#22d3ee"/>
-          <!-- Jendela roket -->
           <circle cx="40" cy="46" r="9" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
           <circle cx="37" cy="43" r="2.5" fill="#67e8f9"/>
-          <!-- Sirip kiri & kanan -->
           <path d="M22 54L10 74H24L22 54Z" fill="#6366f1"/>
           <path d="M58 54L70 74H56L58 54Z" fill="#6366f1"/>
-          <!-- Nosel -->
           <rect x="30" y="66" width="20" height="8" rx="2" fill="#475569"/>
-          <!-- Api roket -->
           <path class="rocket-flame" d="M32 74C32 90 37 104 40 114C43 104 48 90 48 74H32Z" fill="#22d3ee"/>
           <path class="rocket-flame-core" d="M36 74C36 85 39 94 40 100C41 94 44 85 44 74H36Z" fill="#e0f2fe"/>
         </svg>
       </div>
       <div class="loader-countdown" id="loaderCountdown">3</div>
-      <p class="loader-label">Menyiapkan peluncuran...</p>
+      <p class="loader-label">Preparing launch...</p>
       <button type="button" id="skipLoaderBtn" class="btn-skip">Skip</button>
     </div>
   </div>
 
-  <!-- Transisi lingkaran 600 ms saat ganti tema -->
+  <!-- 600 ms expanding circle theme transition -->
   <div id="themeTransition" class="theme-transition" aria-hidden="true"></div>
 
-  <!-- Latar belakang canvas: 3 lapis bintang parallax / kelopak sakura & percikan api -->
+  <!-- Background canvas: 3-layer parallax stars / Taisho sakura petals & embers -->
   <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Kursor kustom (hanya aktif di perangkat mouse) -->
+  <!-- Custom cursor (desktop pointer only) -->
   <div id="customCursor" class="custom-cursor" aria-hidden="true">
     <div class="cursor-ring"></div>
     <div class="cursor-dot"></div>
   </div>
   <canvas id="cursorTrailCanvas" class="cursor-trail-canvas" aria-hidden="true"></canvas>
 
-  <!-- Progress scroll: roket kecil di sisi kanan layar -->
+  <!-- Scroll progress rocket on right edge -->
   <div class="scroll-progress-track" aria-hidden="true">
     <div class="scroll-progress-line">
       <div class="scroll-progress-fill" id="scrollProgressFill"></div>
@@ -96,8 +90,8 @@
     type="button"
     id="scrollRocketBtn"
     class="scroll-rocket-btn"
-    aria-label="Kembali ke atas halaman"
-    title="Kembali ke atas"
+    aria-label="Back to top"
+    title="Back to top"
   >
     <svg viewBox="0 0 36 48" width="28" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M18 3C24 10 26 20 26 30H10C10 20 12 10 18 3Z" fill="currentColor"/>
@@ -109,33 +103,33 @@
   </button>
 
   <!-- ========================================================================
-       NAVBAR STICKY
+       STICKY NAVBAR
        ======================================================================== -->
   <header class="site-header" id="siteHeader">
-    <nav class="navbar container" aria-label="Navigasi utama">
-      <a href="#home" class="brand-logo" aria-label="Beranda Moch Sholeh">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a href="#home" class="brand-logo" aria-label="Moch Sholeh Home">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>Moch Sholeh</span>
       </a>
 
       <ul class="nav-links" id="desktopNavLinks">
         <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-        <li><a href="#karya" class="nav-link" data-section="karya">Karya</a></li>
-        <li><a href="#event" class="nav-link" data-section="event">Event</a></li>
-        <li><a href="#toko" class="nav-link" data-section="toko">Toko</a></li>
-        <li><a href="#tentang" class="nav-link" data-section="tentang">Tentang</a></li>
-        <li><a href="#kontak" class="nav-link" data-section="kontak">Kontak</a></li>
+        <li><a href="#karya" class="nav-link" data-section="karya">Portfolio</a></li>
+        <li><a href="#event" class="nav-link" data-section="event">Events</a></li>
+        <li><a href="#toko" class="nav-link" data-section="toko">Studio</a></li>
+        <li><a href="#tentang" class="nav-link" data-section="tentang">About</a></li>
+        <li><a href="#kontak" class="nav-link" data-section="kontak">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
-        <!-- Tombol suara efek whoosh (default MATI) -->
+        <!-- Theme switch whoosh sound toggle (default OFF) -->
         <button
           type="button"
           id="soundToggleBtn"
           class="icon-btn"
           aria-pressed="false"
-          aria-label="Aktifkan suara efek ganti tema"
-          title="Suara efek tema: Mati"
+          aria-label="Enable theme switch sound effect"
+          title="Theme sound effect: Off"
         >
           <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
@@ -149,26 +143,26 @@
           </svg>
         </button>
 
-        <!-- Tombol ganti tema: Astronot <-> Mode Taisho -->
+        <!-- Theme switcher: Space Mode <-> Taisho Mode -->
         <button
           type="button"
           id="themeToggleBtn"
           class="theme-toggle-btn"
           aria-pressed="false"
-          aria-label="Ganti ke Mode Taisho"
+          aria-label="Switch to Taisho Mode"
         >
           <span class="theme-toggle-icon" aria-hidden="true">✦</span>
-          <span class="theme-toggle-text" id="themeToggleText">Mode Taisho</span>
+          <span class="theme-toggle-text" id="themeToggleText">Taisho Mode</span>
         </button>
 
-        <!-- Tombol hamburger mobile -->
+        <!-- Mobile hamburger button -->
         <button
           type="button"
           id="hamburgerBtn"
           class="hamburger-btn"
           aria-expanded="false"
           aria-controls="mobileMenu"
-          aria-label="Buka menu navigasi"
+          aria-label="Open navigation menu"
         >
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
@@ -178,20 +172,20 @@
     </nav>
   </header>
 
-  <!-- Menu layar penuh mobile -->
+  <!-- Mobile fullscreen menu -->
   <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
-    <nav class="mobile-menu-nav" aria-label="Navigasi seluler">
+    <nav class="mobile-menu-nav" aria-label="Mobile navigation">
       <a href="#home" class="mobile-nav-link" data-section="home">Home</a>
-      <a href="#karya" class="mobile-nav-link" data-section="karya">Karya</a>
-      <a href="#event" class="mobile-nav-link" data-section="event">Event</a>
-      <a href="#toko" class="mobile-nav-link" data-section="toko">Toko</a>
-      <a href="#tentang" class="mobile-nav-link" data-section="tentang">Tentang</a>
-      <a href="#kontak" class="mobile-nav-link" data-section="kontak">Kontak</a>
+      <a href="#karya" class="mobile-nav-link" data-section="karya">Portfolio</a>
+      <a href="#event" class="mobile-nav-link" data-section="event">Events</a>
+      <a href="#toko" class="mobile-nav-link" data-section="toko">Studio</a>
+      <a href="#tentang" class="mobile-nav-link" data-section="tentang">About</a>
+      <a href="#kontak" class="mobile-nav-link" data-section="kontak">Contact</a>
     </nav>
   </div>
 
   <!-- ========================================================================
-       KONTEN UTAMA
+       MAIN CONTENT
        ======================================================================== -->
   <main id="mainContent">
 
@@ -199,7 +193,7 @@
          1. HOME (HERO)
          ====================================================================== -->
     <section id="home" class="section hero-section">
-      <!-- Dekorasi planet & cincin berputar pelan -->
+      <!-- Rotating planet decoration -->
       <div class="orbit-decor orbit-decor-hero" aria-hidden="true">
         <svg viewBox="0 0 180 180" width="160" height="160" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="90" cy="90" r="36" fill="url(#planetGrad1)" />
@@ -217,51 +211,53 @@
 
       <div class="container">
         <div class="hero-grid">
-          <!-- Kolom Teks Hero -->
+          <!-- Hero Text Column -->
           <div class="hero-text">
-            <p class="hero-kicker">Nganjuk, Jawa Timur • S1 Visual Effects</p>
+            <p class="hero-kicker">East Java, Indonesia • B.Sc. in Visual Effects</p>
             <h1 class="hero-title" id="heroName">Moch Sholeh</h1>
             <p class="hero-typing-wrap" aria-live="polite">
-              <span class="typing-prefix">Saya seorang </span>
+              <span class="typing-prefix">I'm a </span>
               <span id="typingText" class="typing-text">Video Editor</span>
               <span class="typing-cursor" aria-hidden="true">|</span>
             </p>
-            <p class="hero-tagline" id="heroTagline">Mengubah ide dan rekaman mentah menjadi konten visual yang rapi, dinamis, dan siap tayang untuk brand, media sosial, maupun event.</p>
+            <p class="hero-tagline" id="heroTagline">
+              Turning raw footage and creative ideas into clean, dynamic, broadcast-ready visuals for brands, social media, and live events.
+            </p>
 
             <div class="hero-cta">
               <a href="#karya" class="btn btn-primary magnetic-btn" id="btnLihatKarya">
-                <span>Lihat Karya</span>
+                <span>View Portfolio</span>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
               <a href="#kontak" class="btn btn-secondary magnetic-btn" id="btnHubungiSaya">
-                <span>Hubungi Saya</span>
+                <span>Contact Me</span>
               </a>
             </div>
 
-            <!-- Tombol izin sensor gerak khusus iOS (hanya muncul bila perangkat memerlukannya) -->
+            <!-- iOS motion permission button (only shown when required by iOS) -->
             <button type="button" id="iosMotionBtn" class="ios-motion-btn" hidden>
-              Aktifkan Parallax Gerak HP
+              Enable Motion Parallax
             </button>
           </div>
 
-          <!-- Kolom Maskot: Astronot SVG Inline (Mode Astronot) / Topeng Rubah SVG Inline (Mode Taisho) -->
+          <!-- Mascot Column: Custom Astronaut SVG (Space) / Fox Mask SVG (Taisho) -->
           <div class="hero-mascot-col">
             <div class="mascot-stage" id="mascotStage">
               <div class="easter-egg-bubble" id="easterEggBubble" role="status" aria-live="polite">
-                Houston, kita punya pekerja keras!
+                Houston, we have a hard worker!
               </div>
 
               <button
                 type="button"
                 id="mascotBtn"
                 class="mascot-btn"
-                aria-label="Astronot interaktif Moch Sholeh"
-                title="Klik saya!"
+                aria-label="Interactive astronaut mascot"
+                title="Click me!"
               >
-                <!-- SVG ASTRONOT BUATAN SENDIRI (Tema Utama) -->
+                <!-- CUSTOM INLINE ASTRONAUT SVG (Space Theme) -->
                 <svg
                   class="astronaut-svg"
                   viewBox="0 0 280 320"
@@ -271,23 +267,14 @@
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
                 >
-                  <!-- Aura orbit belakang -->
                   <circle cx="140" cy="155" r="110" stroke="#22d3ee" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="8 8"/>
                   <circle cx="140" cy="155" r="88" fill="url(#astroGlow)" opacity="0.45"/>
-
-                  <!-- Ransel Oksigen -->
                   <rect x="82" y="138" width="116" height="92" rx="22" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
-
-                  <!-- Kaki kiri & kanan -->
                   <path d="M108 224L98 282C97 290 103 296 111 296H126C132 296 136 291 136 285V228H108V224Z" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>
                   <path d="M144 228V285C144 291 148 296 154 296H169C177 296 183 290 182 282L172 224H144V228Z" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>
-                  <!-- Sepatu -->
                   <rect x="95" y="280" width="42" height="18" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
                   <rect x="143" y="280" width="42" height="18" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
-
-                  <!-- Badan jas astronot -->
                   <rect x="94" y="138" width="92" height="96" rx="30" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
-                  <!-- Sabuk & panel dada -->
                   <rect x="94" y="198" width="92" height="16" rx="4" fill="#1e293b"/>
                   <rect x="128" y="196" width="24" height="20" rx="5" fill="#22d3ee"/>
                   <rect x="114" y="152" width="52" height="34" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
@@ -295,41 +282,28 @@
                   <circle cx="140" cy="164" r="4" fill="#a855f7"/>
                   <circle cx="154" cy="164" r="4" fill="#38bdf8"/>
                   <rect x="122" y="174" width="36" height="4" rx="2" fill="#22d3ee" opacity="0.7"/>
-
-                  <!-- Lengan kiri -->
                   <g class="astro-left-arm">
                     <path d="M98 152C76 160 66 182 68 206C69 214 76 218 84 216C91 214 96 206 96 196C96 184 100 174 106 168" fill="#f8fafc" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
                     <circle cx="77" cy="212" r="12" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
                   </g>
-
-                  <!-- Lengan kanan (melambai saat tombol "Hubungi Saya" di-hover) -->
                   <g class="astro-right-arm" id="astroRightArm">
                     <path d="M182 152C206 146 224 128 232 106C235 98 228 90 220 92C212 94 205 104 198 116C192 126 186 134 178 140" fill="#f8fafc" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
                     <circle cx="227" cy="98" r="12" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
                   </g>
-
-                  <!-- Kepala astronot (mengikuti arah kursor) -->
                   <g class="astro-head" id="astroHead">
-                    <!-- Antena helm -->
                     <line x1="184" y1="68" x2="196" y2="42" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
                     <circle cx="197" cy="40" r="5" fill="#22d3ee"/>
-                    <!-- Helm luar -->
                     <circle cx="140" cy="92" r="52" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
-                    <!-- Pelindung telinga helm -->
                     <rect x="82" y="78" width="12" height="28" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
                     <rect x="186" y="78" width="12" height="28" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
-                    <!-- Visor kaca -->
                     <rect x="102" y="64" width="76" height="54" rx="26" fill="url(#visorGrad)" stroke="#22d3ee" stroke-width="2.5"/>
-                    <!-- Refleksi bintang & kilau kaca visor -->
                     <path d="M116 76C122 70 134 68 146 70" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
                     <circle cx="158" cy="84" r="3" fill="#67e8f9" opacity="0.85"/>
                     <circle cx="122" cy="96" r="2" fill="#ffffff" opacity="0.7"/>
-                    <!-- Mata ramah minimalis di balik visor -->
                     <circle cx="126" cy="92" r="3.5" fill="#22d3ee"/>
                     <circle cx="154" cy="92" r="3.5" fill="#22d3ee"/>
                     <path d="M134 103C137 106 143 106 146 103" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
                   </g>
-
                   <defs>
                     <radialGradient id="astroGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(140 155) rotate(90) scale(88)">
                       <stop stop-color="#22d3ee" stop-opacity="0.35"/>
@@ -343,7 +317,7 @@
                   </defs>
                 </svg>
 
-                <!-- SVG SILUET TOPENG RUBAH BUATAN SENDIRI (Mode Taisho) -->
+                <!-- CUSTOM INLINE FOX MASK SVG (Taisho Mode) -->
                 <svg
                   class="foxmask-svg"
                   viewBox="0 0 280 320"
@@ -353,25 +327,17 @@
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
                 >
-                  <!-- Lingkaran bulan purnama & bingkai ombak belakang -->
                   <circle cx="140" cy="156" r="108" fill="#8b1e2d" fill-opacity="0.18" stroke="#f3e9d2" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 6"/>
                   <circle cx="140" cy="156" r="88" fill="#0f3d2e" fill-opacity="0.45"/>
-
-                  <!-- Tali merah tradisional -->
                   <path d="M62 162C44 190 48 232 68 258" stroke="#8b1e2d" stroke-width="5" stroke-linecap="round"/>
                   <path d="M218 162C236 190 232 232 212 258" stroke="#8b1e2d" stroke-width="5" stroke-linecap="round"/>
                   <circle cx="68" cy="258" r="7" fill="#f3e9d2" stroke="#8b1e2d" stroke-width="3"/>
                   <circle cx="212" cy="258" r="7" fill="#f3e9d2" stroke="#8b1e2d" stroke-width="3"/>
-
-                  <!-- Grup kepala topeng (mengikuti kursor) -->
                   <g class="fox-head" id="foxHead">
-                    <!-- Telinga kiri & kanan -->
                     <path d="M78 122L64 40L122 92Z" fill="#f3e9d2" stroke="#1c1917" stroke-width="3.5" stroke-linejoin="round"/>
                     <path d="M84 110L74 58L112 94Z" fill="#8b1e2d"/>
                     <path d="M202 122L216 40L158 92Z" fill="#f3e9d2" stroke="#1c1917" stroke-width="3.5" stroke-linejoin="round"/>
                     <path d="M196 110L206 58L168 94Z" fill="#8b1e2d"/>
-
-                    <!-- Siluet wajah topeng rubah -->
                     <path
                       d="M72 128C72 96 102 82 140 82C178 82 208 96 208 128C208 168 184 218 140 248C96 218 72 168 72 128Z"
                       fill="#f3e9d2"
@@ -379,38 +345,30 @@
                       stroke-width="4"
                       stroke-linejoin="round"
                     />
-
-                    <!-- Ornamen dahi merah marun & hijau tua -->
                     <path d="M140 94L154 114L140 132L126 114L140 94Z" fill="#8b1e2d"/>
                     <circle cx="140" cy="113" r="5" fill="#f3e9d2"/>
-
-                    <!-- Corak pipi geometris -->
                     <path d="M84 156C94 158 106 164 114 174" stroke="#8b1e2d" stroke-width="4" stroke-linecap="round"/>
                     <path d="M88 172C96 174 104 178 110 184" stroke="#0f3d2e" stroke-width="3.5" stroke-linecap="round"/>
                     <path d="M196 156C186 158 174 164 166 174" stroke="#8b1e2d" stroke-width="4" stroke-linecap="round"/>
                     <path d="M192 172C184 174 176 178 170 184" stroke="#0f3d2e" stroke-width="3.5" stroke-linecap="round"/>
-
-                    <!-- Lubang mata runcing khas topeng rubah -->
                     <path d="M96 144C108 134 122 138 130 148C120 154 106 152 96 144Z" fill="#141214" stroke="#8b1e2d" stroke-width="2"/>
                     <path d="M184 144C172 134 158 138 150 148C160 154 174 152 184 144Z" fill="#141214" stroke="#8b1e2d" stroke-width="2"/>
-
-                    <!-- Hidung & garis senyum minimalis -->
                     <path d="M132 198L140 208L148 198Z" fill="#141214"/>
                     <path d="M126 216C134 222 146 222 154 216" stroke="#8b1e2d" stroke-width="3" stroke-linecap="round"/>
                   </g>
                 </svg>
               </button>
-              <p class="mascot-hint">Coba klik 10x atau arahkan kursor</p>
+              <p class="mascot-hint">Try clicking 10x or moving your cursor</p>
             </div>
           </div>
         </div>
 
-        <!-- SHOWREEL DALAM BINGKAI JENDELA PESAWAT / HELM ASTRONOT -->
+        <!-- SHOWREEL IN SPACECRAFT VIEWPORT FRAME -->
         <div class="showreel-wrapper reveal-up">
           <div class="showreel-frame" id="showreelFrame">
             <div class="showreel-hud-top">
               <span class="hud-dot"></span>
-              <span class="hud-label" id="showreelCaption">Showreel 30–60 detik — Moch Sholeh</span>
+              <span class="hud-label" id="showreelCaption">Showreel — Moch Sholeh</span>
               <span class="hud-status">REC ●</span>
             </div>
 
@@ -428,18 +386,17 @@
                 height="360"
               ></video>
 
-              <!-- Tampilan sampul saat file showreel .mp4 belum dipasang -->
               <div class="showreel-placeholder" id="showreelPlaceholder">
                 <img
                   src="assets/showreel-poster.webp"
-                  alt="Sampul Showreel Moch Sholeh"
+                  alt="Moch Sholeh Showreel Cover"
                   width="640"
                   height="360"
                   loading="eager"
                 />
                 <div class="showreel-placeholder-overlay">
-                  <span class="showreel-badge">SHOWREEL 30–60 DETIK</span>
-                  <p>Tambahkan <code>assets/showreel.mp4</code> di <code>data.js</code> untuk memutar showreel otomatis.</p>
+                  <span class="showreel-badge">SHOWREEL 30–60s</span>
+                  <p>Add your showreel video path in <code>data.js</code> to play automatically.</p>
                 </div>
               </div>
 
@@ -448,7 +405,7 @@
                 id="showreelMuteBtn"
                 class="showreel-mute-btn"
                 aria-pressed="false"
-                aria-label="Nyalakan suara showreel"
+                aria-label="Unmute showreel"
               >
                 <svg class="mute-icon-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
@@ -468,10 +425,10 @@
     </section>
 
     <!-- ======================================================================
-         2. KARYA (PORTOFOLIO)
+         2. PORTFOLIO
          ====================================================================== -->
     <section id="karya" class="section portfolio-section">
-      <!-- Dekorasi satelit berputar pelan -->
+      <!-- Rotating satellite decoration -->
       <div class="orbit-decor orbit-decor-left" aria-hidden="true">
         <svg viewBox="0 0 120 120" width="104" height="104" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="46" y="46" width="28" height="28" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
@@ -484,84 +441,84 @@
 
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-kicker">Portofolio Pilihan</span>
-          <h2 class="section-title">Karya</h2>
+          <span class="section-kicker">Selected Works</span>
+          <h2 class="section-title">Portfolio</h2>
           <p class="section-subtitle">
-            Video editing, motion graphics, desain grafis, foto editing, dan dokumentasi event.
+            Video editing, motion graphics, graphic design, photo manipulation, and live event documentation.
           </p>
         </div>
 
-        <!-- Filter Kategori Pill -->
-        <div class="filter-pills reveal-up" id="portfolioFilters" role="tablist" aria-label="Filter kategori karya">
-          <!-- Diisi otomatis dari data.js -->
+        <!-- Category filter pills -->
+        <div class="filter-pills reveal-up" id="portfolioFilters" role="tablist" aria-label="Filter portfolio by category">
+          <!-- Populated from data.js -->
         </div>
 
-        <!-- Grid Karya (3 kolom desktop, 2 tablet, 1 mobile) -->
+        <!-- Responsive Portfolio Grid (3 desktop, 2 tablet, 1 mobile) -->
         <div class="portfolio-grid" id="portfolioGrid" aria-live="polite">
-          <!-- Diisi otomatis dari data.js -->
+          <!-- Populated from data.js -->
         </div>
 
-        <!-- Karya Reels & Postingan Instagram (Langsung Tampil di Web) -->
+        <!-- Optional Instagram Highlights (hidden when empty in data.js) -->
         <div class="ig-showcase-block reveal-up" id="igShowcaseSection">
           <div class="managed-brands-header">
-            <span class="section-kicker">Sorotan Instagram</span>
-            <h3 class="managed-brands-title">Video Reels &amp; Foto Editan Instagram</h3>
+            <span class="section-kicker">Instagram Highlights</span>
+            <h3 class="managed-brands-title">Instagram Reels &amp; Photo Edits</h3>
             <p class="section-subtitle">
-              Cuplikan langsung karya video Reels dan hasil foto editan yang sudah tayang di Instagram.
+              Direct previews of published Instagram Reels and edited visual works.
             </p>
           </div>
           <div class="ig-showcase-grid" id="igShowcaseGrid">
-            <!-- Diisi otomatis dari data.js -->
+            <!-- Populated from data.js -->
           </div>
         </div>
 
-        <!-- Akun Brand Media Sosial yang Pernah Dikelola (Instagram & TikTok) -->
+        <!-- Managed Brand Accounts (Instagram & TikTok) -->
         <div class="managed-brands-block reveal-up" id="managedBrandsSection">
           <div class="managed-brands-header">
-            <span class="section-kicker">Pengalaman Manajemen Konten</span>
-            <h3 class="managed-brands-title">Akun Brand yang Pernah Dikelola</h3>
+            <span class="section-kicker">Social Media Management</span>
+            <h3 class="managed-brands-title">Managed Brand Accounts</h3>
             <p class="section-subtitle">
-              Akun Instagram dan TikTok yang pernah saya kelola selama bekerja — klik langsung untuk melihat hasil kontennya.
+              Instagram and TikTok brand accounts I managed and produced content for — click directly to view live feeds.
             </p>
           </div>
           <div class="managed-brands-grid" id="managedBrandsGrid">
-            <!-- Diisi otomatis dari data.js -->
+            <!-- Populated from data.js -->
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         3. EVENT (PENGALAMAN EVENT — TIMELINE JALUR MISI)
+         3. EVENT EXPERIENCE (MISSION PATH TIMELINE)
          ====================================================================== -->
     <section id="event" class="section event-section">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-kicker">Jalur Misi Lapangan</span>
-          <h2 class="section-title">Pengalaman Event</h2>
+          <span class="section-kicker">Field Mission Log</span>
+          <h2 class="section-title">Event Experience</h2>
           <p class="section-subtitle">
-            Dokumentasi dan penyuntingan video langsung di berbagai acara daerah dan festival.
+            On-site videography, media management, and after-movie editing across regional events and festivals.
           </p>
         </div>
 
         <div class="mission-timeline" id="eventTimeline">
-          <!-- Diisi otomatis dari data.js -->
+          <!-- Populated from data.js -->
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         4. TOKO: MAD STUDIO PRINT (AKSEN KUNING #facc15 KHUSUS SECTION INI)
+         4. STUDIO: MAD STUDIO PRINT (YELLOW #facc15 ACCENT SCOPED HERE)
          ====================================================================== -->
     <section id="toko" class="section shop-section">
       <div class="container">
-        <!-- Logo resmi MAD STUDIO PRINT (tengah, huruf putih solid & kuning) -->
+        <!-- Official MAD STUDIO PRINT logo -->
         <div class="shop-hero reveal-up">
-          <span class="shop-badge">Bisnis Studio Foto &amp; Percetakan</span>
+          <span class="shop-badge">Photo Studio &amp; Print Shop</span>
           <h2 class="mad-logo-heading" aria-label="MAD STUDIO PRINT">
             <img
-              src="assets/logo-mad-studio-print.png?v=20261216v3"
-              alt="Logo MAD STUDIO PRINT"
+              src="assets/logo-mad-studio-print.png?v=20261217v8"
+              alt="MAD STUDIO PRINT Logo"
               width="680"
               height="530"
               loading="lazy"
@@ -569,12 +526,12 @@
             />
           </h2>
           <p class="shop-tagline" id="shopTagline">
-            Studio foto, cetak foto, pas foto, dan percetakan di Nganjuk.
+            Photo studio, photo printing, ID photos, and printing services in Nganjuk, East Java.
           </p>
 
-          <!-- Ulasan Google: 5,0 dari 13 ulasan dengan 5 bintang menyala bergantian -->
+          <!-- Google Reviews: 5.0 from 13 reviews -->
           <div class="google-review-card" id="shopReviews">
-            <div class="review-stars" aria-label="Rating 5 dari 5 bintang">
+            <div class="review-stars" aria-label="Rated 5 out of 5 stars">
               <span class="review-star" style="--star-delay: 0s">★</span>
               <span class="review-star" style="--star-delay: 0.25s">★</span>
               <span class="review-star" style="--star-delay: 0.5s">★</span>
@@ -582,29 +539,29 @@
               <span class="review-star" style="--star-delay: 1s">★</span>
             </div>
             <p class="review-summary">
-              <strong class="count-up" id="reviewScoreNum" data-target="5" data-decimals="1">5,0</strong>
-              <span> dari </span>
+              <strong class="count-up" id="reviewScoreNum" data-target="5" data-decimals="1">5.0</strong>
+              <span> from </span>
               <strong class="count-up" id="reviewCountNum" data-target="13" data-decimals="0">13</strong>
-              <span id="reviewLabelText"> ulasan Google</span>
+              <span id="reviewLabelText"> Google reviews</span>
             </p>
           </div>
         </div>
 
-        <!-- 8 Kartu Layanan (Flip Card) -->
+        <!-- 9 Service Flip Cards -->
         <div class="shop-subblock">
-          <h3 class="shop-subtitle reveal-up">Layanan Kami</h3>
-          <p class="shop-hint reveal-up">Arahkan kursor atau ketuk kartu untuk melihat keterangan layanan.</p>
+          <h3 class="shop-subtitle reveal-up">Our Services</h3>
+          <p class="shop-hint reveal-up">Hover or tap any card to view service details.</p>
           <div class="services-grid" id="shopServicesGrid">
-            <!-- Diisi otomatis dari data.js -->
+            <!-- Populated from data.js -->
           </div>
         </div>
 
-        <!-- Bukti Dokumentasi Take Video UKIN PPG Guru -->
+        <!-- UKIN PPG Teacher Video Proof Block -->
         <div class="shop-subblock ukin-proof-card reveal-up" id="ukinProofBlock">
           <div class="ukin-proof-head">
             <div>
-              <span class="shop-badge ukin-badge">Bukti Pengerjaan Lapangan</span>
-              <h3 class="shop-subtitle" id="ukinProofTitle">Dokumentasi Take Video UKIN PPG Guru</h3>
+              <span class="shop-badge ukin-badge">On-Site Field Proof</span>
+              <h3 class="shop-subtitle" id="ukinProofTitle">UKIN PPG Teacher Video Production</h3>
               <p class="shop-hint ukin-subtitle" id="ukinProofSubtitle"></p>
             </div>
             <a
@@ -614,34 +571,34 @@
               target="_blank"
               rel="noopener"
             >
-              <span>Tonton Contoh Hasil UKIN di Instagram ↗</span>
+              <span>Watch UKIN Sample on Instagram ↗</span>
             </a>
           </div>
           <div class="ukin-proof-grid" id="ukinProofGrid">
-            <!-- Diisi otomatis dari data.js -->
+            <!-- Populated from data.js -->
           </div>
         </div>
 
-        <!-- Info Toko, Tombol Aksi & Google Maps -->
+        <!-- Store Info, Action Buttons & Google Maps -->
         <div class="shop-info-maps reveal-up">
           <div class="shop-info-card">
-            <h3>Informasi Toko</h3>
+            <h3>Store Information</h3>
 
             <div class="shop-status-row">
-              <span class="status-pill" id="shopOpenStatus">Memeriksa jam buka...</span>
-              <span class="shop-hours-text" id="shopHoursText">Jam buka: 06.30 – 22.00 WIB</span>
+              <span class="status-pill" id="shopOpenStatus">Checking hours...</span>
+              <span class="shop-hours-text" id="shopHoursText">Open hours: 06:30 – 22:00 WIB</span>
             </div>
 
             <div class="shop-address-block">
-              <span class="shop-info-label">Alamat</span>
+              <span class="shop-info-label">Address</span>
               <p id="shopAddressText">
-                Jl. Bojonegoro, Talang, Kec. Rejoso, Kabupaten Nganjuk, Jawa Timur 64453
+                Jl. Bojonegoro, Talang, Kec. Rejoso, Kabupaten Nganjuk, Jawa Timur 64453, Indonesia
               </p>
             </div>
 
             <div class="shop-cta-stack">
               <a
-                href="https://wa.me/6287862794753?text=Halo%20MAD%20STUDIO%20PRINT%2C%20saya%20mau%20tanya%20layanan%20..."
+                href="https://wa.me/6287862794753?text=Hello%20MAD%20STUDIO%20PRINT%2C%20I%27d%20like%20to%20inquire%20about%20your%20services..."
                 id="shopWaBtn"
                 class="btn btn-shop-primary magnetic-btn"
                 target="_blank"
@@ -650,7 +607,7 @@
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                 </svg>
-                <span>Pesan via WhatsApp</span>
+                <span>Order via WhatsApp</span>
               </a>
 
               <a
@@ -678,22 +635,17 @@
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
                 </svg>
-                <span>Buka Rute di Google Maps</span>
+                <span>Get Directions on Google Maps</span>
               </a>
             </div>
           </div>
 
           <div class="shop-map-card">
-            <!--
-              [UBAH GOOGLE MAPS RESMI]:
-              Anda bisa mengganti URL peta di file data.js (bagian shop.mapsEmbedUrl)
-              dengan URL "src" dari fitur "Bagikan -> Sematkan peta" resmi di halaman
-              Google Maps bisnis MAD STUDIO PRINT Anda, atau mengganti iframe di bawah ini.
-            -->
+            <!-- [OPTIONAL] Replace mapsEmbedUrl in data.js with your official Google Maps "Embed a map" src URL -->
             <iframe
               id="shopMapIframe"
               class="shop-map-iframe"
-              title="Lokasi MAD STUDIO PRINT di Rejoso, Nganjuk"
+              title="MAD STUDIO PRINT Location in Rejoso, Nganjuk, East Java"
               src="https://maps.google.com/maps?q=Mad%20Studio%20Print%20Rejoso%20Nganjuk&t=&z=16&ie=UTF8&iwloc=&output=embed"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
@@ -705,10 +657,10 @@
     </section>
 
     <!-- ======================================================================
-         5. TENTANG (PROFIL, TOOLS, STATISTIK, TIMELINE PENGALAMAN)
+         5. ABOUT (PROFILE, TOOLS, STATS, EXPERIENCE TIMELINE)
          ====================================================================== -->
     <section id="tentang" class="section about-section">
-      <!-- Dekorasi planet kedua -->
+      <!-- Second planet decoration -->
       <div class="orbit-decor orbit-decor-right" aria-hidden="true">
         <svg viewBox="0 0 140 140" width="120" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="70" cy="70" r="30" fill="url(#planetGrad2)" />
@@ -725,12 +677,12 @@
 
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-kicker">Mengenal Lebih Dekat</span>
-          <h2 class="section-title">Tentang Saya</h2>
+          <span class="section-kicker">Get to Know Me</span>
+          <h2 class="section-title">About Me</h2>
         </div>
 
         <div class="about-grid reveal-up">
-          <!-- Foto profil dalam bingkai helm astronot -->
+          <!-- Profile photo inside astronaut helmet frame -->
           <div class="about-helmet-wrap">
             <div class="helmet-frame">
               <div class="helmet-ear helmet-ear-left" aria-hidden="true"></div>
@@ -739,7 +691,7 @@
                 <img
                   id="aboutProfileImg"
                   src="assets/profile.jpg"
-                  alt="Foto profil Moch Sholeh"
+                  alt="Moch Sholeh profile portrait"
                   width="600"
                   height="600"
                   loading="lazy"
@@ -754,50 +706,50 @@
             </div>
           </div>
 
-          <!-- Teks Tentang & Tools -->
+          <!-- Bio & Floating Tools -->
           <div class="about-content">
             <div id="aboutParagraphs" class="about-paragraphs">
-              <!-- Diisi otomatis dari data.js -->
+              <!-- Populated from data.js -->
             </div>
 
             <div class="tools-block">
-              <h3 class="tools-heading">Tools yang Saya Gunakan</h3>
+              <h3 class="tools-heading">Tools &amp; AI Workflow</h3>
               <div class="tools-badges" id="toolsContainer">
-                <!-- Diisi otomatis dari data.js -->
+                <!-- Populated from data.js -->
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Statistik Count-up -->
+        <!-- Count-Up Statistics -->
         <div class="stats-grid reveal-up" id="aboutStats">
-          <!-- Diisi otomatis dari data.js -->
+          <!-- Populated from data.js -->
         </div>
 
-        <!-- Timeline Pengalaman (Terbaru ke Terlama) -->
+        <!-- Experience Timeline (Newest to Oldest) -->
         <div class="experience-block reveal-up">
-          <h3 class="experience-heading">Perjalanan &amp; Pengalaman</h3>
+          <h3 class="experience-heading">Experience &amp; Education</h3>
           <ol class="experience-timeline" id="experienceTimeline">
-            <!-- Diisi otomatis dari data.js -->
+            <!-- Populated from data.js -->
           </ol>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         6. KONTAK
+         6. CONTACT
          ====================================================================== -->
     <section id="kontak" class="section contact-section">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-kicker">Mari Berkolaborasi</span>
-          <h2 class="section-title">Kontak</h2>
+          <span class="section-kicker">Let's Collaborate</span>
+          <h2 class="section-title">Contact</h2>
           <p class="section-subtitle">
-            Terbuka untuk peluang kerja, proyek video editing, konten kreatif, dan desain grafis.
+            Available for full-time roles, remote freelance video editing, social media content production, and graphic design projects worldwide.
           </p>
         </div>
 
-        <!-- 3 Tombol Besar: Email, WhatsApp, LinkedIn -->
+        <!-- 3 Big Contact Buttons: Email, WhatsApp, LinkedIn -->
         <div class="contact-cards reveal-up">
           <a href="mailto:moch.sholeh2912@gmail.com" id="contactEmailBtn" class="contact-big-btn">
             <span class="contact-icon" aria-hidden="true">
@@ -825,8 +777,8 @@
               </svg>
             </span>
             <span class="contact-meta">
-              <strong>WhatsApp Pribadi</strong>
-              <small id="contactWaLabel">085336319490</small>
+              <strong>WhatsApp</strong>
+              <small id="contactWaLabel">+62 853-3631-9490</small>
             </span>
           </a>
 
@@ -851,32 +803,32 @@
           </a>
         </div>
 
-        <!-- Form Kontak + Download CV -->
+        <!-- Contact Form + Download CV -->
         <div class="contact-form-layout reveal-up">
           <form id="contactForm" class="contact-form" novalidate>
-            <h3>Kirim Pesan Langsung</h3>
+            <h3>Send a Direct Message</h3>
 
             <div class="form-group">
-              <label for="inputName">Nama Lengkap</label>
-              <input type="text" id="inputName" name="name" placeholder="Masukkan nama Anda" required autocomplete="name" />
+              <label for="inputName">Full Name</label>
+              <input type="text" id="inputName" name="name" placeholder="Enter your name" required autocomplete="name" />
               <span class="field-error" id="errorName" role="alert"></span>
             </div>
 
             <div class="form-group">
-              <label for="inputEmail">Email</label>
-              <input type="email" id="inputEmail" name="email" placeholder="nama@email.com" required autocomplete="email" />
+              <label for="inputEmail">Email Address</label>
+              <input type="email" id="inputEmail" name="email" placeholder="you@example.com" required autocomplete="email" />
               <span class="field-error" id="errorEmail" role="alert"></span>
             </div>
 
             <div class="form-group">
-              <label for="inputMessage">Pesan</label>
-              <textarea id="inputMessage" name="message" rows="5" placeholder="Ceritakan kebutuhan proyek atau peluang kerja Anda..." required></textarea>
+              <label for="inputMessage">Message</label>
+              <textarea id="inputMessage" name="message" rows="5" placeholder="Tell me about your project, timeline, or job opportunity..." required></textarea>
               <span class="field-error" id="errorMessage" role="alert"></span>
             </div>
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary magnetic-btn" id="contactSubmitBtn">
-                <span>Kirim Pesan</span>
+                <span>Send Message</span>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="22" y1="2" x2="11" y2="13"></line>
                   <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -898,12 +850,12 @@
               </a>
             </div>
 
-            <!-- Animasi Roket Terbang saat pesan berhasil dikirim -->
+            <!-- Flying rocket success animation -->
             <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
               <div class="success-rocket-anim" aria-hidden="true">🚀</div>
               <div>
-                <strong>Pesan meluncur!</strong>
-                <p id="formSuccessText">Terima kasih sudah menghubungi saya. Saya akan segera membalas pesan Anda.</p>
+                <strong>Message launched!</strong>
+                <p id="formSuccessText">Thank you for reaching out. I will get back to you shortly.</p>
               </div>
             </div>
           </form>
@@ -923,14 +875,14 @@
           Instagram @madstudioprint
         </a>
         <button type="button" id="footerBackTop" class="footer-top-btn">
-          Kembali ke atas ↑
+          Back to top ↑
         </button>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       MODAL VIDEO (YouTube / Google Drive / MP4 lokal — dimuat hanya saat diklik)
+       VIDEO MODAL (YouTube / Google Drive / Local MP4 — lazy loaded on click)
        ======================================================================== -->
   <div
     id="videoModal"
@@ -943,21 +895,19 @@
     <div class="modal-backdrop" data-close-modal="video"></div>
     <div class="modal-dialog modal-video-dialog">
       <div class="modal-header">
-        <h3 id="videoModalTitle" class="modal-title">Judul Video</h3>
-        <button type="button" class="modal-close modal-close-labeled" id="closeVideoModal" aria-label="Tutup pemutar video">
-          <span>Tutup</span>
+        <h3 id="videoModalTitle" class="modal-title">Video Title</h3>
+        <button type="button" class="modal-close modal-close-labeled" id="closeVideoModal" aria-label="Close video player">
+          <span>Close</span>
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-video-body" id="videoModalBody">
-        <!-- Iframe atau tag video disisipkan oleh script.js saat dibuka & dihapus saat ditutup -->
-      </div>
+      <div class="modal-video-body" id="videoModalBody"></div>
       <p class="modal-caption" id="videoModalDesc"></p>
     </div>
   </div>
 
   <!-- ========================================================================
-       LIGHTBOX GAMBAR (Next / Prev, Esc, klik luar, swipe mobile)
+       IMAGE LIGHTBOX (Next / Prev, Esc, Backdrop Click, Mobile Swipe)
        ======================================================================== -->
   <div
     id="lightboxModal"
@@ -969,11 +919,11 @@
   >
     <div class="modal-backdrop" data-close-modal="lightbox"></div>
     <div class="modal-dialog modal-lightbox-dialog">
-      <button type="button" class="modal-close lightbox-close" id="closeLightbox" aria-label="Tutup pratinjau gambar">
+      <button type="button" class="modal-close lightbox-close" id="closeLightbox" aria-label="Close image preview">
         &times;
       </button>
 
-      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Gambar sebelumnya">
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">
         &#10094;
       </button>
 
@@ -986,19 +936,19 @@
         </figcaption>
       </figure>
 
-      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Gambar berikutnya">
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">
         &#10095;
       </button>
     </div>
   </div>
 
-  <!-- Library CDN cdnjs: GSAP + ScrollTrigger & Vanilla-Tilt -->
+  <!-- CDN cdnjs libraries: GSAP + ScrollTrigger & Vanilla-Tilt -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
 
-  <!-- Data & Interaksi Website (cache-busting agar selalu muat versi terbaru) -->
-  <script src="data.js?v=20261217v7" defer></script>
-  <script src="script.js?v=20261217v7" defer></script>
+  <!-- Content Data & Site Interactions -->
+  <script src="data.js?v=20261217v8" defer></script>
+  <script src="script.js?v=20261217v8" defer></script>
 </body>
 </html>

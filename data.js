@@ -1,45 +1,45 @@
 /**
  * ============================================================================
- * DATA KONTEN PORTOFOLIO MOCH SHOLEH & MAD STUDIO PRINT
+ * PORTFOLIO DATA — MOCH SHOLEH & MAD STUDIO PRINT
  * ============================================================================
- * Anda cukup mengubah isi file ini untuk memperbarui teks, karya, akun brand,
- * pengalaman event, layanan toko, galeri, ulasan, dan tautan tanpa menyentuh HTML.
+ * Edit this file to update profile copy, portfolio items, brand accounts,
+ * events, studio services, reviews, and links without touching HTML.
  */
 
 window.SITE_DATA = {
   // --------------------------------------------------------------------------
-  // 1. IDENTITAS & PROFIL PRIBADI
+  // 1. IDENTITY & PERSONAL PROFILE
   // --------------------------------------------------------------------------
   profile: {
     name: "Moch Sholeh",
     typingRoles: ["Video Editor", "Graphic Designer", "Content Creator"],
     heroTagline:
-      "Mengubah ide dan rekaman mentah menjadi konten visual yang rapi, dinamis, dan siap tayang untuk brand, media sosial, maupun event.",
-    location: "Nganjuk, Jawa Timur, Indonesia",
-    education: "S1 Teknologi Informasi (Visual Effects), Universitas AMIKOM Yogyakarta, lulus 2025",
+      "Turning raw footage and creative concepts into sharp, dynamic, broadcast-ready visuals for brands, social media, and live events.",
+    location: "Nganjuk, East Java, Indonesia",
+    education: "B.Sc. in Information Technology (Visual Effects), Universitas AMIKOM Yogyakarta, Class of 2025",
     email: "moch.sholeh2912@gmail.com",
     whatsappNumber: "6285336319490",
-    whatsappDisplay: "085336319490",
+    whatsappDisplay: "+62 853-3631-9490",
     linkedinUrl: "https://www.linkedin.com/in/moch-sholeh-bb2095282/",
     cvPath: "assets/CV-Moch-Sholeh.pdf",
     profileImage: "assets/profile.jpg",
-    profileImageAlt: "Foto profil Moch Sholeh di dalam bingkai helm astronot",
+    profileImageAlt: "Portrait of Moch Sholeh inside an astronaut helmet frame",
 
-    // Showreel Hero: langsung berputar otomatis muted loop + tombol Unmute
+    // Hero Showreel (autoplay muted loop + Unmute button)
     showreel: {
       videoType: "mp4",
       videoSrc: "assets/showreel-bpd.mp4",
       poster: "https://drive.google.com/thumbnail?id=1liJvjJvPtuqFq4H52Bmnd9Vs1vmJ1-9Y&sz=w1000",
-      caption: "Bumper Bank BPD DIY (Jogja) — Showreel Moch Sholeh"
+      caption: "Bank BPD DIY (Yogyakarta) Corporate Bumper — Moch Sholeh Showreel"
     },
 
-    // Dua paragraf pendek di bagian Tentang
+    // Two concise About paragraphs
     aboutParagraphs: [
-      "Saya Moch Sholeh, lulusan S1 Teknologi Informasi (spesialisasi Visual Effects) dari Universitas AMIKOM Yogyakarta (2025) yang berbasis di Nganjuk, Jawa Timur. Saya berpengalaman mengelola konten media sosial multi-brand di PT. Kong Akademi—mulai dari riset tren, penulisan naskah Reels, storyboard, hingga produksi visual dan desain—serta menjalankan usaha studio foto dan percetakan MAD STUDIO PRINT.",
-      "Saya sudah mengerjakan liputan dan dokumentasi event langsung di lapangan, dari peliputan sampai penyuntingan akhir. Dalam bekerja, saya juga memanfaatkan alur kerja modern berbantuan AI (ChatGPT, Claude, dan Gemini) untuk mempercepat riset ide, naskah, dan efisiensi produksi."
+      "I am Moch Sholeh, a B.Sc. graduate in Information Technology (Visual Effects concentration) from Universitas AMIKOM Yogyakarta (2025), based in East Java, Indonesia. I have hands-on experience managing multi-brand social media channels at PT. Kong Akademi—handling trend research, Reels scripts, storyboards, video editing, and visual design—while also running my own photo studio and print shop, MAD STUDIO PRINT.",
+      "I have covered live events directly on the ground, handling everything from on-site filming and media backup to final post-production editing. I also integrate modern AI workflows (ChatGPT, Claude, and Gemini) to accelerate ideation, scripting, and production turnaround without compromising visual quality."
     ],
 
-    // Daftar tools & AI yang digunakan (melayang pelan tanpa persentase)
+    // Tools & AI badges (floating gently without skill percentages)
     tools: [
       "Adobe Premiere Pro",
       "After Effects",
@@ -53,67 +53,67 @@ window.SITE_DATA = {
       "Gemini"
     ],
 
-    // Statistik angka count-up (berdasarkan data nyata di halaman ini)
+    // Count-up statistics (grounded strictly in real data on this page)
     stats: [
-      { value: 10, suffix: "", label: "Tools Kreatif & AI" },
-      { value: 3, suffix: "", label: "Event Besar 2026" },
-      { value: 9, suffix: "", label: "Layanan MAD STUDIO PRINT" },
-      { value: 2025, suffix: "", label: "Lulus S1 Visual Effects" }
+      { value: 10, suffix: "", label: "Creative & AI Tools" },
+      { value: 3, suffix: "", label: "Major 2026 Events" },
+      { value: 9, suffix: "", label: "MAD STUDIO PRINT Services" },
+      { value: 2025, suffix: "", label: "B.Sc. Visual Effects Grad" }
     ],
 
-    // Form kontak: isi endpoint Formspree Anda (misal "https://formspree.io/f/xxxxxxx").
-    // Jika dikosongkan, form otomatis menggunakan mailto:.
+    // Contact form: add your Formspree endpoint (e.g. "https://formspree.io/f/xxxxxxx").
+    // If left blank, submissions automatically fall back to mailto:.
     contactForm: {
       formspreeEndpoint: ""
     }
   },
 
   // --------------------------------------------------------------------------
-  // 2. KATEGORI FILTER KARYA
+  // 2. PORTFOLIO FILTER CATEGORIES
   // --------------------------------------------------------------------------
   portfolioCategories: [
-    "Semua",
+    "All",
     "Video",
-    "Desain Grafis",
-    "Foto Editing",
+    "Graphic Design",
+    "Photo Editing",
     "Motion Graphics",
-    "Event & Dokumentasi"
+    "Events & Docs"
   ],
 
   // --------------------------------------------------------------------------
-  // 3. DAFTAR KARYA LENGKAP (Seluruh karya utama dari folder Google Drive PORTOFOLIO)
+  // 3. COMPLETE PORTFOLIO (47 real works from Moch Sholeh's Google Drive)
   // --------------------------------------------------------------------------
   portfolio: [
-    // --- EVENT & DOKUMENTASI + VIDEO + MOTION GRAPHICS (20 PURE VIDEO) ---
+    // --- EVENTS & DOCS + VIDEO + MOTION GRAPHICS (20 VIDEOS) ---
     {
       id: "karya-0",
       title: "Nganjuk Mantu 2026 — After Movie",
-      category: "Event & Dokumentasi",
+      category: "Events & Docs",
       type: "video",
       tools: ["Adobe Premiere Pro", "DaVinci Resolve"],
       thumbnail: "https://drive.google.com/thumbnail?id=1col1HsIlUdd6g-UQH21O5CAXVfdD5HYm&sz=w800",
       fallbackThumbnail: "assets/event-1.webp",
       width: 640,
       height: 360,
-      alt: "After Movie Nganjuk Mantu 2026",
+      alt: "Nganjuk Mantu 2026 After Movie by Moch Sholeh",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1col1HsIlUdd6g-UQH21O5CAXVfdD5HYm/view",
-      description: "Video after movie dokumentasi acara Nganjuk Mantu 2026 — diputar langsung di website."
+      description: "Official after movie edit for Nganjuk Mantu 2026 — playable directly in browser."
     },
     {
       id: "karya-1",
       title: "Sparkling Nganjuk Carnival 2026 — After Movie",
-      category: "Event & Dokumentasi",
+      category: "Events & Docs",
       type: "video",
       tools: ["Adobe Premiere Pro", "DaVinci Resolve"],
       thumbnail: "https://drive.google.com/thumbnail?id=1QKpxUXHNBKO3FVa7wfqZtFzNlcB9cLZn&sz=w800",
       fallbackThumbnail: "assets/event-3.webp",
       width: 640,
       height: 360,
-      alt: "After Movie Sparkling Nganjuk Carnival 2026",
+      alt: "Sparkling Nganjuk Carnival 2026 After Movie",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1QKpxUXHNBKO3FVa7wfqZtFzNlcB9cLZn/view",
-      description: "Video after movie dokumentasi acara Sparkling Nganjuk Carnival 2026."
+      description: "Official event documentation and after-movie cut for Sparkling Nganjuk Carnival 2026."
     },
     {
       id: "karya-2",
@@ -125,10 +125,10 @@ window.SITE_DATA = {
       thumbnail: "assets/karya-1.webp",
       width: 640,
       height: 360,
-      alt: "Video editing komersial ASUS ROG oleh Moch Sholeh",
+      alt: "ASUS ROG commercial video edit by Moch Sholeh",
       videoType: "mp4",
       videoSrc: "assets/video-asus-rog.mp4",
-      description: "Video editing bergaya komersial produk ASUS ROG dengan transisi dinamis dan pacing cepat."
+      description: "Fast-paced commercial-style edit for ASUS ROG featuring crisp transitions and kinetic pacing."
     },
     {
       id: "karya-3",
@@ -140,10 +140,10 @@ window.SITE_DATA = {
       thumbnail: "assets/karya-3.webp",
       width: 640,
       height: 360,
-      alt: "Demo VFX 3D Camera Tracking oleh Moch Sholeh",
+      alt: "VFX 3D Camera Tracking reel by Moch Sholeh",
       videoType: "mp4",
       videoSrc: "assets/video-vfx-tracking.mp4",
-      description: "Eksplorasi visual effects dan 3D camera tracking menggunakan Adobe After Effects."
+      description: "Visual effects and 3D camera tracking compositing showcase built in Adobe After Effects."
     },
     {
       id: "karya-4",
@@ -155,10 +155,10 @@ window.SITE_DATA = {
       thumbnail: "assets/karya-3.webp",
       width: 640,
       height: 360,
-      alt: "Animasi bumper logo motion graphics oleh Moch Sholeh",
+      alt: "Logo motion animation bumper by Moch Sholeh",
       videoType: "mp4",
       videoSrc: "assets/video-logo-motion.mp4",
-      description: "Animasi intro/bumper logo untuk kebutuhan branding dan pembuka video."
+      description: "Animated logo reveal and intro bumper designed for brand identity and video openers."
     },
     {
       id: "karya-5",
@@ -170,14 +170,14 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-2.webp",
       width: 640,
       height: 360,
-      alt: "Video edit VIGILANTE oleh Moch Sholeh",
+      alt: "VIGILANTE cinematic edit by Moch Sholeh",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1Q7ejbGeaoZ24jK07q0r9JmOmYh5q9jju/view",
-      description: "Penyuntingan video sinematik VIGILANTE langsung diputar dari Google Drive."
+      description: "Cinematic video montage edit for VIGILANTE with dramatic pacing and mood grading."
     },
     {
       id: "karya-6",
-      title: "Ucapan Hari Raya — Motion Graphics",
+      title: "Eid Greeting — Motion Graphics",
       category: "Motion Graphics",
       type: "video",
       tools: ["After Effects", "Photoshop"],
@@ -185,14 +185,14 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-3.webp",
       width: 640,
       height: 360,
-      alt: "Video motion graphics Ucapan Hari Raya",
+      alt: "Eid festive greeting motion graphics animation",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1cibrc_JOrWh7g_upeeBRVyrBx8OEA_9z/view",
-      description: "Video animasi motion graphics ucapan Hari Raya untuk publikasi media sosial."
+      description: "Animated Eid greeting motion graphic created for social media campaigns."
     },
     {
       id: "karya-7",
-      title: "Bumper Mobile Legends",
+      title: "Mobile Legends — Event Bumper",
       category: "Motion Graphics",
       type: "video",
       tools: ["After Effects", "Adobe Premiere Pro"],
@@ -200,14 +200,14 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-1.webp",
       width: 640,
       height: 360,
-      alt: "Video bumper Mobile Legends",
+      alt: "Mobile Legends esports animated bumper",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1L0HfpssUFe4XsOufN5HwYdG0kgQsq8r0/view",
-      description: "Bumper animasi energik bertema esports Mobile Legends."
+      description: "High-energy animated broadcast bumper created for Mobile Legends esports tournaments."
     },
     {
       id: "karya-8",
-      title: "Bumper Bank BPD DIY (Jogja)",
+      title: "Bank BPD DIY (Yogyakarta) — Corporate Bumper",
       category: "Motion Graphics",
       type: "video",
       tools: ["After Effects", "Adobe Premiere Pro"],
@@ -216,14 +216,14 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-3.webp",
       width: 640,
       height: 360,
-      alt: "Video bumper korporat Bank BPD DIY Jogja",
+      alt: "Bank BPD DIY Yogyakarta corporate opening bumper",
       videoType: "mp4",
       videoSrc: "assets/showreel-bpd.mp4",
-      description: "Video bumper pembuka korporat untuk kebutuhan acara Bank BPD DIY (Jogja)."
+      description: "Corporate opening bumper animation produced for Bank BPD DIY (Yogyakarta)."
     },
     {
       id: "karya-9",
-      title: "Bumper SD Al Azhar",
+      title: "SD Al Azhar — School Bumper",
       category: "Motion Graphics",
       type: "video",
       tools: ["After Effects", "Adobe Premiere Pro"],
@@ -231,14 +231,14 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-3.webp",
       width: 640,
       height: 360,
-      alt: "Video bumper animasi SD Al Azhar",
+      alt: "SD Al Azhar animated intro bumper",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1wXCgeDraj5Q9CqSyu2_o4D7S4hdaHk6m/view",
-      description: "Video bumper resmi untuk kegiatan dan profil SD Al Azhar."
+      description: "Official motion bumper produced for SD Al Azhar school events and profile videos."
     },
     {
       id: "karya-10",
-      title: "Iklan Mobile Legends",
+      title: "Mobile Legends — Promotional Ad",
       category: "Video",
       type: "video",
       tools: ["Adobe Premiere Pro", "After Effects"],
@@ -246,10 +246,10 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-1.webp",
       width: 640,
       height: 360,
-      alt: "Video iklan promosi Mobile Legends",
+      alt: "Mobile Legends commercial ad edit",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1bVi7AJVj3rrekKxXAlfQ57HTviqT1kxr/view",
-      description: "Video promosi komersial Mobile Legends dengan motion graphic dan sound design."
+      description: "Commercial promotional edit for Mobile Legends combining motion graphics and sound design."
     },
     {
       id: "karya-11",
@@ -261,14 +261,14 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-2.webp",
       width: 640,
       height: 360,
-      alt: "Video vertikal YouTube Shorts Mobile Legends",
+      alt: "Mobile Legends vertical YouTube Shorts edit",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1NOL2n2gQREoPEc--F8b0ZsbUdyvbIWnh/view",
-      description: "Konten video vertikal berdurasi singkat untuk YouTube Shorts / Reels."
+      description: "Short-form vertical video edit tailored for YouTube Shorts, TikTok, and Instagram Reels."
     },
     {
       id: "karya-12",
-      title: "Konten Sosmed — Starinc",
+      title: "Starinc — Social Media Campaign Video",
       category: "Video",
       type: "video",
       tools: ["Adobe Premiere Pro", "CapCut"],
@@ -276,14 +276,14 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-2.webp",
       width: 640,
       height: 360,
-      alt: "Video konten media sosial Starinc",
+      alt: "Starinc social media promotional video",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1hGldMdaxLnpcfM0WE5Rs9gR1luatjj8n/view",
-      description: "Produksi dan penyuntingan konten video media sosial untuk brand Starinc."
+      description: "Social media promotional video production and editing for Starinc."
     },
     {
       id: "karya-13",
-      title: "Agritim — Video Produk Bakara",
+      title: "Agritim — Bakara Product Video",
       category: "Video",
       type: "video",
       tools: ["Adobe Premiere Pro", "After Effects"],
@@ -291,14 +291,14 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-1.webp",
       width: 640,
       height: 360,
-      alt: "Video promosi produk pertanian Bakara Agritim",
+      alt: "Agritim Bakara agricultural product video",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1l9Zyibs0IV9Gj742n49Ttdt4F7sSJGj8/view",
-      description: "Video promosi produk pertanian Bakara untuk klien Agritim."
+      description: "Commercial product highlight video for Agritim Bakara agricultural solution."
     },
     {
       id: "karya-14",
-      title: "Agritim — Video Produk Weiko",
+      title: "Agritim — Weiko Product Video",
       category: "Video",
       type: "video",
       tools: ["Adobe Premiere Pro", "After Effects"],
@@ -306,14 +306,14 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-1.webp",
       width: 640,
       height: 360,
-      alt: "Video promosi produk pertanian Weiko Agritim",
+      alt: "Agritim Weiko agricultural product video",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1OVriKcNauUrpoRLMBExAjDyqI5FBW-8b/view",
-      description: "Video edukasi dan promosi produk Herbisida Weiko untuk klien Agritim."
+      description: "Educational and promotional video edit for Weiko 330 EC herbicide by Agritim."
     },
     {
       id: "karya-15",
-      title: "eFootball — Gaming Edit",
+      title: "eFootball — Gaming Montage",
       category: "Video",
       type: "video",
       tools: ["Adobe Premiere Pro", "After Effects"],
@@ -321,14 +321,14 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-2.webp",
       width: 640,
       height: 360,
-      alt: "Video montase gaming eFootball",
+      alt: "eFootball gaming montage video edit",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1EACytjoymKlJ2qiWqi05neh15JZMJ5Ih/view",
-      description: "Penyuntingan montase video gaming eFootball dengan ritme musik dan efek transisi."
+      description: "Beat-synced eFootball gaming montage featuring velocity ramps and visual transitions."
     },
     {
       id: "karya-16",
-      title: "Roblox — Gaming Edit",
+      title: "Roblox — Short-Form Gaming Edit",
       category: "Video",
       type: "video",
       tools: ["Adobe Premiere Pro", "CapCut"],
@@ -336,298 +336,298 @@ window.SITE_DATA = {
       fallbackThumbnail: "assets/karya-2.webp",
       width: 640,
       height: 360,
-      alt: "Video editing konten gaming Roblox",
+      alt: "Roblox gaming entertainment video edit",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/14u3WaQOjsStTLKErZZACgQgowYvREIEa/view",
-      description: "Video editing konten hiburan Roblox dengan pacing cepat untuk media sosial."
+      description: "Fast-paced Roblox gaming content edit optimized for social media retention."
     },
     {
       id: "karya-17",
-      title: "Short Movie — The Enigmatic Chronicles (AMICTA)",
-      category: "Event & Dokumentasi",
+      title: "Short Film — The Enigmatic Chronicles (AMICTA)",
+      category: "Events & Docs",
       type: "video",
       tools: ["Adobe Premiere Pro", "After Effects"],
       thumbnail: "https://drive.google.com/thumbnail?id=1Fk3aA-1p_a1HmpechyuQ0dydNIQzhfeJ&sz=w800",
       fallbackThumbnail: "assets/karya-4.webp",
       width: 640,
       height: 360,
-      alt: "Film pendek The Enigmatic Chronicles AMICTA",
+      alt: "The Enigmatic Chronicles AMICTA short film",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1Fk3aA-1p_a1HmpechyuQ0dydNIQzhfeJ/view",
-      description: "Proyek film pendek The Enigmatic Chronicles untuk kompetisi AMICTA."
+      description: "Narrative short film project 'The Enigmatic Chronicles' produced for the AMICTA competition."
     },
     {
       id: "karya-18",
-      title: "Desa Jaga Ruang — Video Dokumentasi",
-      category: "Event & Dokumentasi",
+      title: "Desa Jaga Ruang — Documentary Video",
+      category: "Events & Docs",
       type: "video",
       tools: ["Adobe Premiere Pro", "DaVinci Resolve"],
       thumbnail: "https://drive.google.com/thumbnail?id=1ekof2S5XhuzwGXedsAS0rXjnbfNhhfnp&sz=w800",
       fallbackThumbnail: "assets/karya-4.webp",
       width: 640,
       height: 360,
-      alt: "Video dokumentasi Desa Jaga Ruang",
+      alt: "Desa Jaga Ruang documentary video",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1ekof2S5XhuzwGXedsAS0rXjnbfNhhfnp/view",
-      description: "Liputan dan penyuntingan video dokumentasi lapangan Desa Jaga Ruang."
+      description: "Field documentary filming and post-production edit for Desa Jaga Ruang."
     },
     {
       id: "karya-19",
-      title: "Dokumentasi Kegiatan Desa",
-      category: "Event & Dokumentasi",
+      title: "Village Community Documentary",
+      category: "Events & Docs",
       type: "video",
       tools: ["Adobe Premiere Pro", "CapCut"],
       thumbnail: "https://drive.google.com/thumbnail?id=1W--CzPi2U5yppwxAdv2T5qgci2KiUOIn&sz=w800",
       fallbackThumbnail: "assets/karya-4.webp",
       width: 640,
       height: 360,
-      alt: "Video dokumentasi kegiatan desa",
+      alt: "Village community event documentary video",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1W--CzPi2U5yppwxAdv2T5qgci2KiUOIn/view",
-      description: "Video liputan dan rangkuman dokumentasi lapangan kegiatan masyarakat desa."
+      description: "On-location event coverage and highlight documentary for a local community program."
     },
 
-    // --- DESAIN GRAFIS (18 KARYA DARI FOLDER DESAIN DRIVE) ---
+    // --- GRAPHIC DESIGN (18 WORKS) ---
     {
       id: "karya-20",
       title: "Best Concept Art — Srikandhi The Exile",
-      category: "Desain Grafis",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop", "CorelDRAW"],
       thumbnail: "assets/karya-desain-1.jpg",
       fullImage: "assets/karya-desain-1.jpg",
       width: 960,
       height: 960,
-      alt: "Desain poster Best of the Best Concept Art Srikandhi The Exile",
-      description: "Desain publikasi Best of the Best Concept Art — The Mini Art of the Srikandhi The Exile."
+      alt: "Best of the Best Concept Art poster — Srikandhi The Exile",
+      description: "Award feature poster design for Best of the Best Concept Art — Srikandhi The Exile."
     },
     {
       id: "karya-21",
-      title: "Poster Promo Burger — Origin Altaste",
-      category: "Desain Grafis",
+      title: "Burger Promo Poster — Origin Altaste",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop", "CorelDRAW"],
       thumbnail: "assets/karya-desain-2.jpg",
       fullImage: "assets/karya-desain-2.jpg",
       width: 768,
       height: 960,
-      alt: "Poster promosi kuliner Burger Origin Altaste",
-      description: "Desain poster promosi kuliner F&B dengan komposisi warna hangat dan tipografi tegas."
+      alt: "Origin Altaste Burger promotional poster design",
+      description: "Commercial F&B promotional poster with bold typography and appetizing warm color grading."
     },
     {
       id: "karya-22",
-      title: "Poster Film — AFRAID",
-      category: "Desain Grafis",
+      title: "Short Film Poster — AFRAID",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop"],
       thumbnail: "assets/karya-desain-3.jpg",
       fullImage: "assets/karya-desain-3.jpg",
       width: 960,
       height: 960,
-      alt: "Poster film pendek AFRAID oleh Moch Sholeh",
-      description: "Desain poster resmi film pendek AFRAID (Moch Sholeh sebagai Editor)."
+      alt: "Official poster for short film AFRAID",
+      description: "Official promotional poster for the short film AFRAID (credited as Film Editor)."
     },
     {
       id: "karya-23",
-      title: "UI/UX Mobile Apps — Fotogenic Photobooth",
-      category: "Desain Grafis",
+      title: "Mobile App UI Showcase — Fotogenic Photobooth",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop", "Canva"],
       thumbnail: "assets/karya-desain-4.jpg",
       fullImage: "assets/karya-desain-4.jpg",
       width: 960,
       height: 540,
-      alt: "Desain landing page aplikasi mobile Fotogenic Photobooth",
-      description: "Presentasi desain tampilan aplikasi mobile untuk layanan photobooth interaktif."
+      alt: "Fotogenic Photobooth mobile app landing page design",
+      description: "Mobile UI presentation and landing page showcase for an interactive photobooth app."
     },
     {
       id: "karya-24",
-      title: "Poster Produk — Herbisida Weiko (Agritim)",
-      category: "Desain Grafis",
+      title: "Product Poster — Weiko Herbicide (Agritim)",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop", "CorelDRAW"],
       thumbnail: "assets/karya-desain-5.jpg",
       fullImage: "assets/karya-desain-5.jpg",
       width: 640,
       height: 960,
-      alt: "Desain poster produk Herbisida Weiko Agritim",
-      description: "Desain materi promosi produk pertanian Herbisida Weiko 330 EC untuk klien Agritim."
+      alt: "Agritim Weiko 330 EC product promotional poster",
+      description: "Product marketing poster created for Agritim's Weiko 330 EC agricultural line."
     },
     {
       id: "karya-25",
-      title: "Poster Produk — Zhenshi (Agritim)",
-      category: "Desain Grafis",
+      title: "Product Poster — Zhenshi (Agritim)",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop", "CorelDRAW"],
       thumbnail: "assets/karya-desain-7.jpg",
       fullImage: "assets/karya-desain-7.jpg",
       width: 678,
       height: 960,
-      alt: "Desain poster produk Zhenshi Agritim",
-      description: "Desain poster promosi produk untuk brand Agritim."
+      alt: "Agritim Zhenshi product promotional poster",
+      description: "Clean informational product poster created for Agritim's Zhenshi brand campaign."
     },
     {
       id: "karya-26",
-      title: "Best Illustration Art",
-      category: "Desain Grafis",
+      title: "Best Illustration Showcase",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop", "CorelDRAW"],
       thumbnail: "https://drive.google.com/thumbnail?id=14-vjBLlHfVBI6apKh8jvIvGi3tEiGUbo&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=14-vjBLlHfVBI6apKh8jvIvGi3tEiGUbo&sz=w1400",
       width: 800,
       height: 800,
-      alt: "Desain Best Illustration oleh Moch Sholeh",
-      description: "Karya desain visual publikasi Best Illustration."
+      alt: "Best Illustration visual publication design",
+      description: "Editorial spotlight graphic created for Best Illustration recognition."
     },
     {
       id: "karya-27",
-      title: "VR Museum Arkheofosil — Desain Visual",
-      category: "Desain Grafis",
+      title: "VR Museum Arkheofosil — Key Visual",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop", "CorelDRAW"],
       thumbnail: "https://drive.google.com/thumbnail?id=1XWXtlYilm4jY_mCyvq97wsA5S8CtX7rz&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1XWXtlYilm4jY_mCyvq97wsA5S8CtX7rz&sz=w1400",
       width: 800,
       height: 600,
-      alt: "Desain visual VR Museum Arkheofosil",
-      description: "Materi desain visual untuk proyek pameran VR Museum Arkheofosil."
+      alt: "VR Museum Arkheofosil exhibition key visual",
+      description: "Promotional visual identity created for the VR Museum Arkheofosil virtual exhibition."
     },
     {
       id: "karya-28",
-      title: "Desain Visual AR / VR",
-      category: "Desain Grafis",
+      title: "AR / VR Technology Graphic",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop", "CorelDRAW"],
       thumbnail: "https://drive.google.com/thumbnail?id=1XjyncWEvbE6o54xHTvFPsqmBo1MoVrvB&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1XjyncWEvbE6o54xHTvFPsqmBo1MoVrvB&sz=w1400",
       width: 800,
       height: 600,
-      alt: "Desain grafis bertema teknologi AR VR",
-      description: "Desain grafis publikasi bertema teknologi Augmented & Virtual Reality."
+      alt: "Augmented and Virtual Reality themed graphic design",
+      description: "Digital publication artwork centered on Augmented & Virtual Reality innovation."
     },
     {
       id: "karya-29",
-      title: "Welcome Gate Utama — Desain Event",
-      category: "Desain Grafis",
+      title: "Main Welcome Gate — Event Signage",
+      category: "Graphic Design",
       type: "image",
       tools: ["CorelDRAW", "Photoshop"],
       thumbnail: "https://drive.google.com/thumbnail?id=1VDuPR2U70y9vqnbs0fmxfK6vZPohzwEN&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1VDuPR2U70y9vqnbs0fmxfK6vZPohzwEN&sz=w1400",
       width: 800,
       height: 600,
-      alt: "Desain gerbang utama Welcome Gate acara",
-      description: "Desain cetak skala besar Welcome Gate untuk gerbang utama acara."
+      alt: "Large-format event Welcome Gate print design",
+      description: "Large-format print-ready Welcome Gate archway design for a live event venue."
     },
     {
       id: "karya-30",
-      title: "Desain Poster Seminar",
-      category: "Desain Grafis",
+      title: "National Seminar Poster",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop", "CorelDRAW"],
       thumbnail: "https://drive.google.com/thumbnail?id=1uvuah1dAmtqXJkc69JIocPl6TCd4xBwD&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1uvuah1dAmtqXJkc69JIocPl6TCd4xBwD&sz=w1400",
       width: 800,
       height: 1000,
-      alt: "Desain poster acara seminar",
-      description: "Poster publikasi seminar dengan hierarki informasi yang bersih dan mudah dibaca."
+      alt: "Event seminar promotional poster design",
+      description: "Structured promotional poster for a seminar with clear visual hierarchy."
     },
     {
       id: "karya-31",
-      title: "Desain Umbul-Umbul Event",
-      category: "Desain Grafis",
+      title: "Event Street Banner (Umbul-Umbul)",
+      category: "Graphic Design",
       type: "image",
       tools: ["CorelDRAW", "Photoshop"],
       thumbnail: "https://drive.google.com/thumbnail?id=1fCoyk91EYJJMAlcSmRcQa6Q3yA70YINu&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1fCoyk91EYJJMAlcSmRcQa6Q3yA70YINu&sz=w1400",
       width: 800,
       height: 1000,
-      alt: "Desain cetak umbul-umbul acara",
-      description: "Desain media promosi luar ruang (umbul-umbul) siap cetak."
+      alt: "Outdoor vertical event banner design",
+      description: "Print-ready vertical outdoor promotional banner designed for high street visibility."
     },
     {
       id: "karya-32",
-      title: "Desain ID Card AMICTA",
-      category: "Desain Grafis",
+      title: "AMICTA Event ID Card",
+      category: "Graphic Design",
       type: "image",
       tools: ["CorelDRAW", "Photoshop"],
       thumbnail: "https://drive.google.com/thumbnail?id=1DNF1YZ_VR2a_yQwz7E3CaxevahnuiWls&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1DNF1YZ_VR2a_yQwz7E3CaxevahnuiWls&sz=w1400",
       width: 800,
       height: 1000,
-      alt: "Desain ID Card panitia dan peserta AMICTA",
-      description: "Desain identitas cetak ID Card untuk kebutuhan acara kampus AMICTA."
+      alt: "AMICTA committee and participant lanyard ID card design",
+      description: "Official event credential and lanyard badge design for AMICTA."
     },
     {
       id: "karya-33",
-      title: "Desain Overlay Live Stream",
-      category: "Desain Grafis",
+      title: "Live Stream Broadcast Overlay",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop", "CorelDRAW"],
       thumbnail: "https://drive.google.com/thumbnail?id=1nblEBgtmSZo9NJfkuwu65OULqJDTnnGP&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1nblEBgtmSZo9NJfkuwu65OULqJDTnnGP&sz=w1400",
       width: 800,
       height: 450,
-      alt: "Desain grafis overlay siaran langsung",
-      description: "Desain bingkai visual dan overlay grafis untuk kebutuhan siaran langsung (live streaming)."
+      alt: "Broadcast live streaming graphic overlay",
+      description: "Custom broadcast frame and on-screen graphics package for live streaming."
     },
     {
       id: "karya-34",
-      title: "Poster Acara Ndlogok",
-      category: "Desain Grafis",
+      title: "Ndlogok Event Poster",
+      category: "Graphic Design",
       type: "image",
       tools: ["Photoshop", "CorelDRAW"],
       thumbnail: "https://drive.google.com/thumbnail?id=1Wqp1bWvLY0h5m_0W1uZk08EtYz42_h55&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1Wqp1bWvLY0h5m_0W1uZk08EtYz42_h55&sz=w1400",
       width: 800,
       height: 1000,
-      alt: "Desain poster acara Ndlogok",
-      description: "Desain poster publikasi acara dengan gaya tipografi ekspresif."
+      alt: "Ndlogok promotional event poster",
+      description: "Expressive typographic event poster designed for digital and print distribution."
     },
     {
       id: "karya-35",
-      title: "Logo Semnas KOMA",
-      category: "Desain Grafis",
+      title: "Semnas KOMA — Event Logo",
+      category: "Graphic Design",
       type: "image",
       tools: ["CorelDRAW"],
       thumbnail: "https://drive.google.com/thumbnail?id=1KkhwMaNtcG7KXrfSsK353dwA19QIWXp0&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1KkhwMaNtcG7KXrfSsK353dwA19QIWXp0&sz=w1200",
       width: 800,
       height: 800,
-      alt: "Desain logo Seminar Nasional KOMA",
-      description: "Perancangan logo identitas acara Seminar Nasional KOMA."
+      alt: "Semnas KOMA event identity logo design",
+      description: "Official logo mark designed for the KOMA National Seminar."
     },
     {
       id: "karya-36",
-      title: "Desain Kaos & Merchandise",
-      category: "Desain Grafis",
+      title: "Apparel & T-Shirt Merchandise",
+      category: "Graphic Design",
       type: "image",
       tools: ["CorelDRAW", "Photoshop"],
       thumbnail: "https://drive.google.com/thumbnail?id=1yUUywNL-oxDk3fcD07IYNy1qFHP4QaeP&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1yUUywNL-oxDk3fcD07IYNy1qFHP4QaeP&sz=w1400",
       width: 800,
       height: 800,
-      alt: "Desain apparel baju dan merchandise",
-      description: "Desain grafis apparel dan mockup kaos siap produksi."
+      alt: "Custom apparel and shirt graphic mockup",
+      description: "Production-ready custom apparel graphics and shirt presentation mockup."
     },
     {
       id: "karya-37",
-      title: "Desain Sertifikat Acara",
-      category: "Desain Grafis",
+      title: "Official Event Certificate",
+      category: "Graphic Design",
       type: "image",
       tools: ["CorelDRAW", "Canva"],
       thumbnail: "https://drive.google.com/thumbnail?id=1btjoJ3620B8WFBWfK8YRnR-4KbRmHscR&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1btjoJ3620B8WFBWfK8YRnR-4KbRmHscR&sz=w1400",
       width: 800,
       height: 560,
-      alt: "Desain sertifikat resmi acara",
-      description: "Tata letak desain sertifikat penghargaan formal dan siap cetak."
+      alt: "Formal award certificate print layout",
+      description: "Clean, formal print-ready certificate layout designed for event participants and speakers."
     },
 
-    // --- FOTO EDITING & MANIPULASI (9 KARYA + SLIDER BEFORE/AFTER) ---
+    // --- PHOTO EDITING & MANIPULATION (9 WORKS + BEFORE/AFTER SLIDER) ---
     {
       id: "karya-38",
-      title: "Retouching Wajah — Before / After",
-      category: "Foto Editing",
+      title: "Portrait Skin Retouching — Before / After",
+      category: "Photo Editing",
       type: "before-after",
       tools: ["Photoshop"],
       beforeImage: "assets/karya-8-before.jpg",
@@ -636,122 +636,122 @@ window.SITE_DATA = {
       afterLabel: "After",
       width: 600,
       height: 600,
-      alt: "Perbandingan foto retouching wajah sebelum dan sesudah oleh Moch Sholeh",
-      description: "Geser garis pembanding untuk melihat hasil skin retouching dan perapihan warna di Adobe Photoshop."
+      alt: "Before and after portrait skin retouching comparison by Moch Sholeh",
+      description: "Drag the divider line to compare natural skin retouching and tone cleanup in Adobe Photoshop."
     },
     {
       id: "karya-39",
       title: "Photo Manipulation — ONIC Champion MPL ID S15",
-      category: "Foto Editing",
+      category: "Photo Editing",
       type: "image",
       tools: ["Photoshop"],
       thumbnail: "assets/karya-foto-2.jpg",
       fullImage: "assets/karya-foto-2.jpg",
       width: 768,
       height: 960,
-      alt: "Poster manipulasi foto ONIC Champion MPL ID Season 15",
-      description: "Komposit foto, pencahayaan emas, dan tipografi 3D untuk poster esports ONIC Champion MPL ID Season 15."
+      alt: "ONIC Champion MPL ID Season 15 esports photo manipulation poster",
+      description: "Multi-subject compositing, golden rim lighting, and 3D title treatment for ONIC MPL ID S15."
     },
     {
       id: "karya-40",
       title: "Matchday Edit — Indonesia vs China",
-      category: "Foto Editing",
+      category: "Photo Editing",
       type: "image",
       tools: ["Photoshop"],
       thumbnail: "assets/karya-foto-4.jpg",
       fullImage: "assets/karya-foto-4.jpg",
       width: 768,
       height: 960,
-      alt: "Poster matchday foto editing Timnas Indonesia vs China",
-      description: "Foto editing dan color grading poster pertandingan sepak bola Indonesia vs China."
+      alt: "Indonesia vs China football matchday poster manipulation",
+      description: "High-contrast football matchday compositing and red atmospheric color grading."
     },
     {
       id: "karya-41",
       title: "Matchday Edit — Real Madrid vs Juventus",
-      category: "Foto Editing",
+      category: "Photo Editing",
       type: "image",
       tools: ["Photoshop"],
       thumbnail: "assets/karya-desain-6.jpg",
       fullImage: "assets/karya-desain-6.jpg",
       width: 768,
       height: 960,
-      alt: "Poster manipulasi foto Real Madrid vs Juventus Club World Cup",
-      description: "Manipulasi foto, blending stadion, dan atmosfer sinematik untuk poster laga Real Madrid vs Juventus."
+      alt: "Real Madrid vs Juventus Club World Cup photo manipulation poster",
+      description: "Stadium blending, dramatic lighting, and player compositing for a Club World Cup matchday poster."
     },
     {
       id: "karya-42",
-      title: "Photo Manipulation — Final UCL Inter vs PSG",
-      category: "Foto Editing",
+      title: "Photo Manipulation — UCL Final Inter vs PSG",
+      category: "Photo Editing",
       type: "image",
       tools: ["Photoshop"],
       thumbnail: "assets/karya-foto-1.jpg",
       fullImage: "assets/karya-foto-1.jpg",
       width: 768,
       height: 960,
-      alt: "Poster manipulasi foto Final Liga Champions Inter Milan vs PSG",
-      description: "Komposit multi-pemain dan pewarnaan kontras biru untuk poster Final UEFA Champions League."
+      alt: "UEFA Champions League Final Inter Milan vs PSG photo manipulation",
+      description: "Multi-player compositing and deep blue stadium color grading for the UEFA Champions League Final."
     },
     {
       id: "karya-43",
       title: "Photo Collage — PSG Champions of Europe",
-      category: "Foto Editing",
+      category: "Photo Editing",
       type: "image",
       tools: ["Photoshop"],
       thumbnail: "assets/karya-foto-3.jpg",
       fullImage: "assets/karya-foto-3.jpg",
       width: 768,
       height: 960,
-      alt: "Poster kolase foto PSG Champions of Europe",
-      description: "Pengolahan kolase foto tim, pencahayaan rim-light, dan efek konfeti menggunakan Adobe Photoshop."
+      alt: "PSG Champions of Europe team photo collage poster",
+      description: "Full-squad celebration collage with glowing edge lighting and dynamic confetti effects in Photoshop."
     },
     {
       id: "karya-44",
-      title: "Photo Manipulation — Hari Lahir Pancasila",
-      category: "Foto Editing",
+      title: "Photo Manipulation — Pancasila Day Tribute",
+      category: "Photo Editing",
       type: "image",
       tools: ["Photoshop"],
       thumbnail: "assets/karya-foto-5.jpg",
       fullImage: "assets/karya-foto-5.jpg",
       width: 768,
       height: 960,
-      alt: "Poster manipulasi foto peringatan Hari Lahir Pancasila",
-      description: "Manipulasi foto bertema nasionalisme untuk peringatan Hari Lahir Pancasila dengan teknik compositing dan pencahayaan atmosfer."
+      alt: "Indonesian Pancasila Day photo manipulation poster",
+      description: "Atmospheric matte-painting style photo manipulation commemorating Indonesia's Pancasila Day."
     },
     {
       id: "karya-45",
-      title: "Matchday Edit — MU vs Tottenham",
-      category: "Foto Editing",
+      title: "Matchday Edit — Man United vs Tottenham",
+      category: "Photo Editing",
       type: "image",
       tools: ["Photoshop"],
       thumbnail: "https://drive.google.com/thumbnail?id=1m5Hse7upfarAVOoPvV-96DECn3cf8E6t&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1m5Hse7upfarAVOoPvV-96DECn3cf8E6t&sz=w1400",
       width: 768,
       height: 960,
-      alt: "Poster foto editing pertandingan MU vs Tottenham",
-      description: "Komposit foto dan color grading poster pertandingan sepak bola."
+      alt: "Manchester United vs Tottenham football matchday poster",
+      description: "Sports photo compositing and stylized color grading for a football matchday graphic."
     },
     {
       id: "karya-46",
       title: "Matchday Edit — Germany vs Portugal",
-      category: "Foto Editing",
+      category: "Photo Editing",
       type: "image",
       tools: ["Photoshop"],
       thumbnail: "https://drive.google.com/thumbnail?id=1sqvXAXAgE6t8LtFkU9nzOmWHtvXlzIp3&sz=w800",
       fullImage: "https://drive.google.com/thumbnail?id=1sqvXAXAgE6t8LtFkU9nzOmWHtvXlzIp3&sz=w1400",
       width: 768,
       height: 960,
-      alt: "Poster foto editing pertandingan Germany vs Portugal",
-      description: "Pengolahan foto pemain, tekstur latar, dan tipografi matchday."
+      alt: "Germany vs Portugal international football matchday graphic",
+      description: "Player cutout blending, background textures, and bold matchday typography."
     }
   ],
 
   // --------------------------------------------------------------------------
-  // 3A. SOROTAN REELS INSTAGRAM (Dinonaktifkan agar semua pemutaran pure video)
+  // 3A. INSTAGRAM EMBEDS (Disabled so all portfolio playback stays pure video)
   // --------------------------------------------------------------------------
   instagramWorks: [],
 
   // --------------------------------------------------------------------------
-  // 3B. AKUN BRAND MEDIA SOSIAL YANG PERNAH DIKELOLA (IG & TIKTOK)
+  // 3B. MANAGED BRAND SOCIAL ACCOUNTS (INSTAGRAM & TIKTOK)
   // --------------------------------------------------------------------------
   managedAccounts: [
     {
@@ -772,7 +772,7 @@ window.SITE_DATA = {
     },
     {
       name: "Lembar Pintar",
-      role: "Reels, Storyboard & Carousel Content",
+      role: "Reels Scripts, Storyboards & Carousels",
       instagramHandle: "@lembarpintarcanva",
       instagramUrl: "https://www.instagram.com/lembarpintarcanva/",
       tiktokHandle: "@lembarpintar",
@@ -781,20 +781,20 @@ window.SITE_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 4. PENGALAMAN EVENT 2026 (Timeline Jalur Misi)
+  // 4. 2026 EVENT EXPERIENCE (MISSION PATH TIMELINE)
   // --------------------------------------------------------------------------
   events: [
     {
       id: "event-1",
       name: "Nganjuk Mantu 2026",
-      role: "DIT (Data Wrangler / Backup Media) & Video Editor After Movie",
+      role: "DIT (Data Wrangler / Media Backup) & After-Movie Video Editor",
       year: "2026",
-      task: "Bertanggung jawab sebagai Data Wrangler (DIT) yang mengelola dan mencadangkan seluruh file rekaman dari kamera serta drone di lapangan, sekaligus menyunting video after movie acara.",
+      task: "Served as on-site Digital Imaging Technician (Data Wrangler), organizing and backing up all raw camera and drone footage while editing the official event after movie.",
       thumbnail: "https://drive.google.com/thumbnail?id=1col1HsIlUdd6g-UQH21O5CAXVfdD5HYm&sz=w800",
       fallbackThumbnail: "assets/event-1.webp",
       width: 640,
       height: 360,
-      alt: "Dokumentasi Nganjuk Mantu 2026",
+      alt: "Nganjuk Mantu 2026 Documentation",
       planetColor: "#22d3ee",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1col1HsIlUdd6g-UQH21O5CAXVfdD5HYm/view"
@@ -802,27 +802,27 @@ window.SITE_DATA = {
     {
       id: "event-2",
       name: "Tago Festival",
-      role: "Volunteer — Videografer Utama & Video Editor After Movie",
+      role: "Volunteer — Lead Videographer & After-Movie Editor",
       year: "2026",
-      task: "Berperan sebagai relawan sekaligus satu-satunya videografer yang meliput jalannya acara Tago Festival dari awal hingga akhir, lalu menyunting video after movie resminya.",
+      task: "Volunteered as the sole on-site videographer capturing the entire Tago Festival lineup from start to finish, and edited the official festival after movie.",
       thumbnail: "assets/event-tago.jpg",
       width: 750,
       height: 750,
-      alt: "Poster Tago Festival 2026",
+      alt: "Tago Festival 2026 Official Poster",
       planetColor: "#a855f7",
       externalUrl: "https://www.instagram.com/reel/DgbxqamxgvP/"
     },
     {
       id: "event-3",
       name: "Sparkling Nganjuk Carnival",
-      role: "Volunteer — Tim Media, Dokumentasi & Video Editor",
+      role: "Volunteer — Media Team, Documentation & Video Editor",
       year: "2026",
-      task: "Bergabung sebagai relawan Tim Media dan Dokumentasi untuk meliput kemeriahan karnaval langsung di lapangan serta menyunting konten video dan after movie publikasi acara.",
+      task: "Joined the volunteer Media & Documentation team to shoot live parade coverage on the ground and edit promotional clips and the official carnival after movie.",
       thumbnail: "https://drive.google.com/thumbnail?id=1QKpxUXHNBKO3FVa7wfqZtFzNlcB9cLZn&sz=w800",
       fallbackThumbnail: "assets/event-3.webp",
       width: 640,
       height: 360,
-      alt: "Dokumentasi Sparkling Nganjuk Carnival 2026",
+      alt: "Sparkling Nganjuk Carnival 2026 Documentation",
       planetColor: "#38bdf8",
       videoType: "gdrive",
       videoSrc: "https://drive.google.com/file/d/1QKpxUXHNBKO3FVa7wfqZtFzNlcB9cLZn/view"
@@ -830,29 +830,28 @@ window.SITE_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 5. TOKO: MAD STUDIO PRINT
+  // 5. STUDIO: MAD STUDIO PRINT
   // --------------------------------------------------------------------------
   shop: {
     name: "MAD STUDIO PRINT",
-    tagline: "Studio foto, cetak foto, pas foto, dan percetakan di Nganjuk.",
+    tagline: "Photo studio, photo printing, ID photos, and print services in Nganjuk, East Java.",
 
     reviews: {
       score: 5.0,
-      scoreDisplay: "5,0",
+      scoreDisplay: "5.0",
       count: 13,
-      label: "ulasan Google"
+      label: "Google reviews"
     },
 
-    address: "Jl. Bojonegoro, Talang, Kec. Rejoso, Kabupaten Nganjuk, Jawa Timur 64453",
+    address: "Jl. Bojonegoro, Talang, Kec. Rejoso, Kabupaten Nganjuk, Jawa Timur 64453, Indonesia",
 
     hours: {
-      openLabel: "06.30",
-      closeLabel: "22.00",
+      openLabel: "06:30",
+      closeLabel: "22:00",
       openHour: 6.5,
       closeHour: 22
     },
 
-    // [UBAH] Ganti dengan URL src dari fitur "Sematkan peta" resmi Google Maps toko Anda
     mapsEmbedUrl:
       "https://maps.google.com/maps?q=Mad%20Studio%20Print%20Rejoso%20Nganjuk&t=&z=16&ie=UTF8&iwloc=&output=embed",
     mapsRouteUrl:
@@ -862,156 +861,155 @@ window.SITE_DATA = {
     instagramUrl: "https://www.instagram.com/madstudioprint/",
 
     whatsappNumber: "6287862794753",
-    whatsappMessage: "Halo MAD STUDIO PRINT, saya mau tanya layanan ...",
+    whatsappMessage: "Hello MAD STUDIO PRINT, I would like to inquire about your services...",
 
-    // 9 layanan toko (flip card dengan keterangan jujur & informatif)
+    // 9 Services (3x3 desktop flip cards)
     services: [
       {
-        title: "Print dan Fotocopy",
+        title: "Print & Photocopy",
         icon: "printer",
         description:
-          "Cetak dokumen tugas, laporan, dan berkas harian hitam-putih maupun warna, serta layanan fotocopy cepat dan rapi."
+          "Fast, crisp black-and-white or full-color document printing and photocopying for schoolwork, office reports, and daily paperwork."
       },
       {
-        title: "Cetak Foto",
+        title: "Photo Printing",
         icon: "photo",
         description:
-          "Cetak foto berbagai ukuran dengan warna tajam dan rapi untuk dokumentasi pribadi, keluarga, maupun kenang-kenangan."
+          "Sharp, vibrant photo prints in multiple sizes for personal memories, family portraits, and keepsakes."
       },
       {
-        title: "Pas Foto",
+        title: "ID & Passport Photos",
         icon: "id-card",
         description:
-          "Pas foto untuk keperluan ijazah, melamar kerja, KTP, dan berkas resmi lainnya. Bisa juga dipanggil langsung ke sekolah atau lokasi Anda."
+          "Clean ID and passport photos for diplomas, job applications, and official records—also available on-call directly at schools or your location."
       },
       {
         title: "Laminating",
         icon: "layers",
         description:
-          "Laminating rapi dan awet untuk berbagai ukuran, mulai dari KTP dan kartu hingga ukuran F4 seperti akta kelahiran, ijazah, dan transkrip nilai."
+          "Durable, neat laminating for important documents—from ID cards up to F4 size such as birth certificates, diplomas, and academic transcripts."
       },
       {
-        title: "Video dan Dokumentasi",
+        title: "Video & Event Coverage",
         icon: "video",
         description:
-          "Layanan videografi sekaligus editing untuk berbagai acara menggunakan kamera mirrorless Sony a6400 dan iPhone 12."
+          "End-to-end videography and post-production editing for events, community gatherings, or personal occasions using a Sony a6400 mirrorless camera and iPhone 12."
       },
       {
-        title: "Take Video UKIN PPG Guru",
+        title: "UKIN PPG Teacher Video",
         icon: "video",
         description:
-          "Pengambilan video praktik pembelajaran UKIN PPG guru langsung ke kelas dengan Sony a6400 + editing rapi siap unggah.",
+          "On-site classroom filming for teacher certification exams (UKIN PPG) using Sony a6400, complete with clean, compliant editing ready for submission.",
         linkUrl: "https://www.instagram.com/reel/DgIkwiDRqJn/",
-        linkLabel: "Lihat Contoh di IG ↗"
+        linkLabel: "Watch Sample on IG ↗"
       },
       {
-        title: "Foto Produk",
+        title: "Product Photography",
         icon: "box",
         description:
-          "Foto produk bersih dan menarik untuk kebutuhan katalog UMKM maupun jualan online—bisa di studio atau dipanggil langsung ke tempat usaha Anda."
+          "Clean, appealing product photography for small businesses (SMEs) and online stores—available in-studio or on-site at your business."
       },
       {
-        title: "Foto Wisuda dan Wedding",
+        title: "Graduation & Wedding Photo",
         icon: "camera",
         description:
-          "Dokumentasi foto wisuda dan pernikahan yang hangat dengan gaya natural dan harga bersahabat, dikerjakan sepenuh hati untuk mengabadikan momen penting Anda."
+          "Warm, natural graduation and wedding photography at friendly rates—handled with care and dedication to preserve your meaningful moments."
       },
       {
-        title: "Cetak Undangan",
+        title: "Invitation Printing",
         icon: "mail",
         description:
-          "Cetak undangan pernikahan, khitanan, maupun syukuran. Ukuran dan desain bebas request sesuai selera dan anggaran Anda."
+          "Custom invitation printing for weddings, celebrations, and family gatherings—custom sizes and designs tailored to your style and budget."
       }
     ],
 
-    // Bukti layanan Take Video UKIN PPG Guru (foto lapangan + contoh hasil Reel IG)
+    // Field proof for UKIN PPG Teacher Video Service
     ukinProof: {
-      title: "Dokumentasi Take Video UKIN PPG Guru",
+      title: "UKIN PPG Teacher Video Documentation",
       subtitle:
-        "Bukti pengerjaan langsung di ruang kelas menggunakan kamera mirrorless Sony a6400 + tripod, lengkap dengan proses editing rapi siap unggah.",
+        "Real on-site classroom filming using a Sony a6400 mirrorless camera on tripod, complete with clean post-production editing ready for exam upload.",
       reelUrl: "https://www.instagram.com/reel/DgIkwiDRqJn/",
-      reelLabel: "Tonton Contoh Hasil UKIN di Instagram ↗",
+      reelLabel: "Watch UKIN Sample on Instagram ↗",
       photos: [
         {
           id: "ukin-1",
-          title: "Take Video UKIN PPG — Sesi Kelas 1",
+          title: "UKIN PPG Classroom Shoot — Session 1",
           thumbnail: "assets/ukin-1.jpg",
           fullImage: "assets/ukin-1.jpg",
           width: 421,
           height: 960,
-          alt: "Pengambilan video UKIN PPG guru di kelas menggunakan kamera mirrorless Sony a6400",
-          description: "Pengambilan video praktik pembelajaran UKIN PPG langsung di ruang kelas dengan kamera mirrorless Sony a6400."
+          alt: "Filming a UKIN PPG teacher certification class with a Sony a6400 mirrorless camera",
+          description: "On-site classroom filming for UKIN PPG teaching practice using a Sony a6400 mirrorless camera."
         },
         {
           id: "ukin-2",
-          title: "Take Video UKIN PPG — Sesi Kelas 2",
+          title: "UKIN PPG Classroom Shoot — Session 2",
           thumbnail: "assets/ukin-2.jpg",
           fullImage: "assets/ukin-2.jpg",
           width: 540,
           height: 960,
-          alt: "Monitoring rekaman video UKIN PPG guru di layar Sony a6400",
-          description: "Framing stabil di atas tripod dan pemantauan layar untuk memastikan seluruh aktivitas mengajar terekam jelas."
+          alt: "Live framing monitor on Sony a6400 during a classroom shoot",
+          description: "Tripod-stabilized framing and live monitoring to capture clear teaching interactions and classroom audio."
         },
         {
           id: "ukin-3",
-          title: "Take Video UKIN PPG — Sesi Kelas 3",
+          title: "UKIN PPG Classroom Shoot — Session 3",
           thumbnail: "assets/ukin-3.jpg",
           fullImage: "assets/ukin-3.jpg",
           width: 540,
           height: 960,
-          alt: "Dokumentasi kelas UKIN PPG guru bersama siswa dengan Sony a6400",
-          description: "Liputan penuh sesi praktik mengajar guru dari pembukaan hingga penutup, siap masuk tahap editing."
+          alt: "Full classroom teaching coverage with Sony a6400 setup",
+          description: "Complete lesson recording from opening to closing, ready for structured UKIN PPG editing."
         }
       ]
     },
 
-    // Galeri hasil toko dikosongkan sementara; otomatis muncul begitu Anda menambahkan foto di sini
     gallery: []
   },
 
   // --------------------------------------------------------------------------
-  // 6. TIMELINE PENGALAMAN (Terbaru ke Terlama)
+  // 6. EXPERIENCE & EDUCATION TIMELINE (Newest to Oldest)
   // --------------------------------------------------------------------------
   experience: [
     {
       title: "Nganjuk Mantu 2026",
-      role: "DIT (Data Wrangler) & Video Editor After Movie",
+      role: "DIT (Data Wrangler) & After-Movie Video Editor",
       year: "2026"
     },
     {
       title: "Tago Festival",
-      role: "Volunteer — Videografer Utama & Video Editor After Movie",
+      role: "Volunteer — Lead Videographer & After-Movie Editor",
       year: "2026"
     },
     {
       title: "Sparkling Nganjuk Carnival",
-      role: "Volunteer — Tim Media, Dokumentasi & Video Editor",
+      role: "Volunteer — Media Team, Documentation & Video Editor",
       year: "2026"
     },
     {
       title: "PT. Kong Akademi",
-      role: "Content Creator",
+      role: "Content Creator (Multi-Brand Social Media)",
       year: "Sep 2025 – Jul 2026"
     },
     {
       title: "Shopee Indonesia",
-      role: "Customer Service Inbound Call (3 Bulan)",
+      role: "Customer Service Inbound Call (3 Months)",
       year: "Jul – Sep 2025"
     },
     {
       title: "PT. Dipdop Universe",
-      role: "Magang Desain Grafis",
-      year: "Jun 2025 – Jul 2025"
+      role: "Graphic Design Intern",
+      year: "Jun – Jul 2025"
     },
     {
       title: "CV. Parama Creative",
-      role: "Freelance Creative",
+      role: "Freelance Creative Designer",
       year: "2024 – 2025"
     },
     {
       title: "Universitas AMIKOM Yogyakarta",
-      role: "S1 Teknologi Informasi (Visual Effects)",
-      year: "Lulus 2025"
+      role: "B.Sc. in Information Technology (Visual Effects)",
+      year: "Graduated 2025"
     }
   ]
 };
