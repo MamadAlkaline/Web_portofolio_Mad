@@ -900,7 +900,9 @@ window.SITE_DATA = {
         title: "Take Video UKIN PPG Guru",
         icon: "video",
         description:
-          "Layanan pengambilan video praktik pembelajaran untuk ujian UKIN PPG guru langsung ke sekolah/kelas, lengkap dengan proses editing rapi sesuai ketentuan hingga siap unggah."
+          "Pengambilan video praktik pembelajaran UKIN PPG guru langsung ke kelas dengan Sony a6400 + editing rapi siap unggah.",
+        linkUrl: "https://www.instagram.com/reel/DgIkwiDRqJn/",
+        linkLabel: "Lihat Contoh di IG ↗"
       },
       {
         title: "Foto Produk",
@@ -921,6 +923,47 @@ window.SITE_DATA = {
           "Cetak undangan pernikahan, khitanan, maupun syukuran. Ukuran dan desain bebas request sesuai selera dan anggaran Anda."
       }
     ],
+
+    // Bukti layanan Take Video UKIN PPG Guru (foto lapangan + contoh hasil Reel IG)
+    ukinProof: {
+      title: "Dokumentasi Take Video UKIN PPG Guru",
+      subtitle:
+        "Bukti pengerjaan langsung di ruang kelas menggunakan kamera mirrorless Sony a6400 + tripod, lengkap dengan proses editing rapi siap unggah.",
+      reelUrl: "https://www.instagram.com/reel/DgIkwiDRqJn/",
+      reelLabel: "Tonton Contoh Hasil UKIN di Instagram ↗",
+      photos: [
+        {
+          id: "ukin-1",
+          title: "Take Video UKIN PPG — Sesi Kelas 1",
+          thumbnail: "assets/ukin-1.jpg",
+          fullImage: "assets/ukin-1.jpg",
+          width: 421,
+          height: 960,
+          alt: "Pengambilan video UKIN PPG guru di kelas menggunakan kamera mirrorless Sony a6400",
+          description: "Pengambilan video praktik pembelajaran UKIN PPG langsung di ruang kelas dengan kamera mirrorless Sony a6400."
+        },
+        {
+          id: "ukin-2",
+          title: "Take Video UKIN PPG — Sesi Kelas 2",
+          thumbnail: "assets/ukin-2.jpg",
+          fullImage: "assets/ukin-2.jpg",
+          width: 540,
+          height: 960,
+          alt: "Monitoring rekaman video UKIN PPG guru di layar Sony a6400",
+          description: "Framing stabil di atas tripod dan pemantauan layar untuk memastikan seluruh aktivitas mengajar terekam jelas."
+        },
+        {
+          id: "ukin-3",
+          title: "Take Video UKIN PPG — Sesi Kelas 3",
+          thumbnail: "assets/ukin-3.jpg",
+          fullImage: "assets/ukin-3.jpg",
+          width: 540,
+          height: 960,
+          alt: "Dokumentasi kelas UKIN PPG guru bersama siswa dengan Sony a6400",
+          description: "Liputan penuh sesi praktik mengajar guru dari pembukaan hingga penutup, siap masuk tahap editing."
+        }
+      ]
+    },
 
     // Galeri hasil toko dikosongkan sementara; otomatis muncul begitu Anda menambahkan foto di sini
     gallery: []

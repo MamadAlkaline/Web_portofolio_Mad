@@ -615,6 +615,11 @@
               <div class="flip-face flip-back">
                 <h4>${escapeHtml(svc.title)}</h4>
                 <p>${escapeHtml(svc.description)}</p>
+                ${
+                  svc.linkUrl
+                    ? `<a href="${escapeHtml(svc.linkUrl)}" target="_blank" rel="noopener" class="flip-back-link" data-flip-link>${escapeHtml(svc.linkLabel || "Lihat Contoh ↗")}</a>`
+                    : ""
+                }
               </div>
             </div>
           </div>
@@ -623,20 +628,65 @@
         .join("");
 
       servicesGrid.querySelectorAll(".flip-card").forEach((card) => {
-        const toggleFlip = () => {
+        const toggleFlip = (e) => {
+          if (e && e.target && e.target.closest("[data-flip-link]")) return;
           const flipped = card.classList.toggle("is-flipped");
           card.setAttribute("aria-pressed", String(flipped));
         };
         card.addEventListener("click", toggleFlip);
         card.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
+            if (e.target && e.target.closest("[data-flip-link]")) return;
             e.preventDefault();
-            toggleFlip();
+            toggleFlip(e);
           }
         });
       });
 
       initTiltAndTapEffects(servicesGrid);
+    }
+
+    // Bukti Dokumentasi Take Video UKIN PPG Guru (3 foto lapangan + link Reel IG)
+    const ukinBlock = document.getElementById("ukinProofBlock");
+    const ukinGrid = document.getElementById("ukinProofGrid");
+    const ukinTitle = document.getElementById("ukinProofTitle");
+    const ukinSubtitle = document.getElementById("ukinProofSubtitle");
+    const ukinReelBtn = document.getElementById("ukinReelBtn");
+
+    if (ukinBlock && s.ukinProof && s.ukinProof.photos && s.ukinProof.photos.length) {
+      ukinBlock.hidden = false;
+      if (ukinTitle) ukinTitle.textContent = s.ukinProof.title;
+      if (ukinSubtitle) ukinSubtitle.textContent = s.ukinProof.subtitle;
+      if (ukinReelBtn) {
+        ukinReelBtn.href = s.ukinProof.reelUrl;
+        ukinReelBtn.innerHTML = `<span>${escapeHtml(s.ukinProof.reelLabel)}</span>`;
+      }
+      if (ukinGrid) {
+        ukinGrid.innerHTML = s.ukinProof.photos
+          .map(
+            (img) => `
+            <button
+              type="button"
+              class="ukin-photo-btn stagger-card"
+              data-open-lightbox="ukin"
+              data-lightbox-id="${escapeHtml(img.id)}"
+              aria-label="Perbesar ${escapeHtml(img.title)}"
+            >
+              <img
+                src="${escapeHtml(img.thumbnail)}"
+                alt="${escapeHtml(img.alt)}"
+                width="${img.width}"
+                height="${img.height}"
+                loading="lazy"
+              />
+              <span class="gallery-item-caption">${escapeHtml(img.title)}</span>
+            </button>
+          `
+          )
+          .join("");
+      }
+    } else if (ukinBlock) {
+      ukinBlock.hidden = true;
     }
 
     // Galeri Hasil Toko (sembunyikan otomatis jika masih kosong)
@@ -1892,6 +1942,8 @@
       lastTrigger = document.activeElement;
       if (group === "shop") {
         currentList = DATA.shop.gallery;
+      } else if (group === "ukin") {
+        currentList = (DATA.shop.ukinProof && DATA.shop.ukinProof.photos) || [];
       } else {
         currentList = DATA.portfolio.filter((item) => item.type === "image");
       }
